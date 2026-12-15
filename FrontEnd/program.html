@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program festivalu | Glizzy Fest 2027</title>
+    <meta name="description" content="Kompletní třídenní program Glizzy Festu 2027: koncerty, soutěže v jedení hot dogů, debaty Sendvičového tribunálu i kulinářské workshopy.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a href="#main-content">Přeskočit na hlavní obsah</a>
+    <header>
+        <nav aria-label="Hlavní navigace">
+            <div>
+                <a href="index.html">🌭 GF'27 Glizzy Fest</a>
+            </div>
+            <div>
+                <form action="hledani.html" method="get" role="search">
+                    <label for="header-search-input">Hledat na webu:</label>
+                    <input type="search" id="header-search-input" name="q" placeholder="Hledat (např. Kejklíř)...">
+                    <button type="submit">Hledat</button>
+                </form>
+                <a href="muj-program.html">Můj program (2)</a>
+            </div>
+            <ul>
+                <li><a href="index.html">Úvod</a></li>
+                <li><a href="program.html">Program</a></li>
+                <li><a href="ucinkujici.html">Účinkující</a></li>
+                <li><a href="mista.html">Místa</a></li>
+                <li><a href="stanky.html">Stánky</a></li>
+                <li><a href="kviz.html">Kvíz</a></li>
+                <li><a href="prakticke-informace.html">Praktické informace</a></li>
+                <li><a href="o-festivalu.html">O festivalu</a></li>
+            </ul>
+        </nav>
+    </header>
+    <nav aria-label="Drobečková navigace">
+        <ol>
+            <li><a href="index.html">Úvod</a></li>
+            <li aria-current="page">Program</li>
+        </ol>
+    </nav>
+    <main id="main-content">
+        <section aria-labelledby="program-heading">
+            <h1 id="program-heading">Program festivalu (Pátek – Neděle)</h1>
+            <p>
+                Souběžný program na 4 místech. Uložte si vybrané akce do „Mého programu“ – web vás automaticky upozorní na případné časové překryvy.
+            </p>
+            <p><a href="muj-program.html">Přejít do Mého programu →</a></p>
+
+            <!-- Filtry programu -->
+            <form action="program.html" method="get" role="search" aria-label="Filtry programu">
+                <fieldset>
+                    <legend>Filtrovat program festivalu</legend>
+
+                    <p>
+                        <label for="filter-prog-day">Den konání:</label>
+                        <select id="filter-prog-day" name="day">
+                            <option value="all">Všechny dny (Pá–Ne)</option>
+                            <option value="Pátek 20. 8.">Pátek 20. 8. 2027</option>
+                            <option value="Sobota 21. 8.">Sobota 21. 8. 2027</option>
+                            <option value="Neděle 22. 8.">Neděle 22. 8. 2027</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="filter-prog-place">Místo / Scéna:</label>
+                        <select id="filter-prog-place" name="place">
+                            <option value="all">Všechna místa (4)</option>
+                            <option value="m1">Párková scéna (Koncerty)</option>
+                            <option value="m2">Soutěžní aréna (Soutěže)</option>
+                            <option value="m3">Sendvičový tribunál (Debaty)</option>
+                            <option value="m4">Ulice stánků (Workshopy/Ochutnávky)</option>
+                        </select>
+                    </p>
+
+                    <fieldset>
+                        <legend>Typ akce:</legend>
+                        <label><input type="checkbox" name="type" value="soutěž"> Soutěž</label>
+                        <label><input type="checkbox" name="type" value="koncert"> Koncert</label>
+                        <label><input type="checkbox" name="type" value="debata"> Debata</label>
+                        <label><input type="checkbox" name="type" value="workshop"> Workshop</label>
+                        <label><input type="checkbox" name="type" value="ochutnávka"> Ochutnávka</label>
+                    </fieldset>
+
+                    <p>
+                        <button type="submit">Vyhledat v programu</button>
+                        <a href="program.html">Resetovat filtry</a>
+                    </p>
+                </fieldset>
+            </form>
+
+            <!-- Kompletní harmonogram (60 programových bloků) -->
+            <section aria-labelledby="schedule-heading">
+                <h2 id="schedule-heading">Kompletní harmonogram akcí (60 položek)</h2>
+
+            <article id="p1">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Hořčiční Kejklíři</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Hořčiční Kejklíři</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Hořčiční Kejklíři v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p2">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Takeru „Čelist“ Novák v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Takeru „Čelist“ Novák</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Takeru „Čelist“ Novák překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p3">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční JUDr. Otakar Kůrka</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">JUDr. Otakar Kůrka</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. JUDr. Otakar Kůrka předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p4">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: workshop</p>
+                    <h2><a href="program-detail.html">Workshop: Domácí hot dog podle Šéfkuchař Zdeněk Uzenář</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Šéfkuchař Zdeněk Uzenář</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Praktický workshop tvorby vlastního hot dogu, míchání domácí hořčice a správného opékání rohlíku.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p5">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Křupavá Střívka</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Křupavá Střívka</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Křupavá Střívka v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p6">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Golem z Holešovic v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Golem z Holešovic</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Golem z Holešovic překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p7">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Doc. PhDr. Marie Střídková</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Doc. PhDr. Marie Střídková</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Doc. PhDr. Marie Střídková předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p8">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: ochutnávka</p>
+                    <h2><a href="program-detail.html">Řízená ochutnávka: Speciály šéfkuchaře (Mistr Fermentace Kimchi)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Mistr Fermentace Kimchi</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Komentovaná degustace 4 netradičních úprav párků včetně rostlinných a bezlepkových variant.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p9">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Párci v Rohlíku</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Párci v Rohlíku</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Párci v Rohlíku v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p10">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Blesková Bára v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Blesková Bára</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Blesková Bára překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p11">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Filozof Pečiva Květoslav</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Filozof Pečiva Květoslav</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Filozof Pečiva Květoslav předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p12">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: workshop</p>
+                    <h2><a href="program-detail.html">Workshop: Domácí hot dog podle Královna Bezlepkového Těsta</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Královna Bezlepkového Těsta</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Praktický workshop tvorby vlastního hot dogu, míchání domácí hořčice a správného opékání rohlíku.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p13">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Kečupový Masakr</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Kečupový Masakr</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Kečupový Masakr v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p14">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Profesor Párkožrout v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Profesor Párkožrout</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Profesor Párkožrout překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p15">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Advokát Taco Teorie</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Advokát Taco Teorie</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Advokát Taco Teorie předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p16">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: ochutnávka</p>
+                    <h2><a href="program-detail.html">Řízená ochutnávka: Speciály šéfkuchaře (Alchymista Omáček)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Alchymista Omáček</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Komentovaná degustace 4 netradičních úprav párků včetně rostlinných a bezlepkových variant.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p17">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Vídeňská Filharmonie Uzenin</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Vídeňská Filharmonie Uzenin</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Vídeňská Filharmonie Uzenin v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p18">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Bezedný Bedřich v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Bezedný Bedřich</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Bezedný Bedřich překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p19">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Soudce Dijonský</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Soudce Dijonský</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Soudce Dijonský předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p20">
+                <header>
+                    <p><strong>Pátek 20. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: workshop</p>
+                    <h2><a href="program-detail.html">Workshop: Domácí hot dog podle Vegan Mág Vojta</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Vegan Mág Vojta</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Praktický workshop tvorby vlastního hot dogu, míchání domácí hořčice a správného opékání rohlíku.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p21">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Slaninová Kavalérie</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Slaninová Kavalérie</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Slaninová Kavalérie v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p22">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Hurikán Honza v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Hurikán Honza</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Hurikán Honza překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p23">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Ing. Geometr Škrobu</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Ing. Geometr Škrobu</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Ing. Geometr Škrobu předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p24">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: workshop</p>
+                    <h2><a href="program-detail.html">Workshop: Domácí hot dog podle Řezník ze Staré Školy</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Řezník ze Staré Školy</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Praktický workshop tvorby vlastního hot dogu, míchání domácí hořčice a správného opékání rohlíku.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p25">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Cibulové Slzy</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Cibulové Slzy</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Cibulové Slzy v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p26">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Valibuk z Vršovic v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Valibuk z Vršovic</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Valibuk z Vršovic překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p27">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Puristka Pavlína</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Puristka Pavlína</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Puristka Pavlína předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p28">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: ochutnávka</p>
+                    <h2><a href="program-detail.html">Řízená ochutnávka: Speciály šéfkuchaře (Brioškový Pekař Pierre)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Brioškový Pekař Pierre</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Komentovaná degustace 4 netradičních úprav párků včetně rostlinných a bezlepkových variant.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p29">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Punková Brioška</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Punková Brioška</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Punková Brioška v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p30">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Železný Žaludek v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Železný Žaludek</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Železný Žaludek překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p31">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Rétor Rohlík</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Rétor Rohlík</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Rétor Rohlík předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p32">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: workshop</p>
+                    <h2><a href="program-detail.html">Workshop: Domácí hot dog podle Chilli Šaman Carlos</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Chilli Šaman Carlos</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Praktický workshop tvorby vlastního hot dogu, míchání domácí hořčice a správného opékání rohlíku.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p33">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Grilovací Rošt</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Grilovací Rošt</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Grilovací Rošt v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p34">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Párková Kometa v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Párková Kometa</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Párková Kometa překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p35">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Strukturální Rebel</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Strukturální Rebel</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Strukturální Rebel předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p36">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: ochutnávka</p>
+                    <h2><a href="program-detail.html">Řízená ochutnávka: Speciály šéfkuchaře (Lanýžová Lucie)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Lanýžová Lucie</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Komentovaná degustace 4 netradičních úprav párků včetně rostlinných a bezlepkových variant.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p37">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Paprikový Syndicate</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Paprikový Syndicate</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Paprikový Syndicate v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p38">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Maxi-Čelist Marek v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Maxi-Čelist Marek</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Maxi-Čelist Marek překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p39">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Děkan Sendvičové Fakulty</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Děkan Sendvičové Fakulty</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Děkan Sendvičové Fakulty předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p40">
+                <header>
+                    <p><strong>Sobota 21. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: workshop</p>
+                    <h2><a href="program-detail.html">Workshop: Domácí hot dog podle Severský Hotdogář Sven</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Severský Hotdogář Sven</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Praktický workshop tvorby vlastního hot dogu, míchání domácí hořčice a správného opékání rohlíku.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p41">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Křenová Vlna</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Křenová Vlna</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Křenová Vlna v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p42">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Kráčející Trávicí Trakt v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Kráčející Trávicí Trakt</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Kráčející Trávicí Trakt překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p43">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Analytička Alžběta</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Analytička Alžběta</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Analytička Alžběta předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p44">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="13:00">13:00–14:00</time> | Typ akce: workshop</p>
+                    <h2><a href="program-detail.html">Workshop: Domácí hot dog podle Uzenářský Dědeček</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Uzenářský Dědeček</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Praktický workshop tvorby vlastního hot dogu, míchání domácí hořčice a správného opékání rohlíku.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p45">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Kariwurst Express</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Kariwurst Express</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Kariwurst Express v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p46">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Laminární Lukáš v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Laminární Lukáš</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Laminární Lukáš překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p47">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Skeptik ze Stánku</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Skeptik ze Stánku</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Skeptik ze Stánku předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p48">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="14:30">14:30–15:30</time> | Typ akce: ochutnávka</p>
+                    <h2><a href="program-detail.html">Řízená ochutnávka: Speciály šéfkuchaře (Molekulární Hořčičář)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Molekulární Hořčičář</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Komentovaná degustace 4 netradičních úprav párků včetně rostlinných a bezlepkových variant.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p49">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Uzené Duše</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Uzené Duše</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Uzené Duše v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p50">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Chilli Terminátor v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Chilli Terminátor</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Chilli Terminátor překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p51">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Taxonom Tomáš</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Taxonom Tomáš</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Taxonom Tomáš předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p52">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="16:30">16:30–17:30</time> | Typ akce: workshop</p>
+                    <h2><a href="program-detail.html">Workshop: Domácí hot dog podle Král Křupavé Cibulky</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Král Křupavé Cibulky</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Praktický workshop tvorby vlastního hot dogu, míchání domácí hořčice a správného opékání rohlíku.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p53">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Relish & Roll</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Relish & Roll</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Relish & Roll v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p54">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Rohlíkový Přízrak v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Rohlíkový Přízrak</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Rohlíkový Přízrak překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p55">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Doktorka Definice</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Doktorka Definice</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Doktorka Definice předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p56">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="18:30">18:30–19:30</time> | Typ akce: ochutnávka</p>
+                    <h2><a href="program-detail.html">Řízená ochutnávka: Speciály šéfkuchaře (Sladký Pekař Radek)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Sladký Pekař Radek</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Komentovaná degustace 4 netradičních úprav párků včetně rostlinných a bezlepkových variant.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p57">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: koncert</p>
+                    <h2><a href="program-detail.html">Koncert v kostýmech: Tofu Párci</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Tofu Párci</a> (Kapela v kostýmu párku)</p>
+                <p>Živé vystoupení kapely Tofu Párci v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p58">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: soutěž</p>
+                    <h2><a href="program-detail.html">Duel jedlíků: Briošková Královna v akci (10 minut na maximum)</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Briošková Královna</a> (Profesionální jedlík)</p>
+                <p>Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže Briošková Královna překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p59">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: debata</p>
+                    <h2><a href="program-detail.html">Tribunál: Je hot dog sendvič? Řeční Ombudsman Uzenin</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Ombudsman Uzenin</a> (Debatér & filozof pečiva)</p>
+                <p>Interaktivní debata s hlasováním publika. Ombudsman Uzenin předkládá argumenty o geometrii pečiva a historii pojídání uzenin.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+
+            <article id="p60">
+                <header>
+                    <p><strong>Neděle 22. 8.</strong> · <time datetime="20:30">20:30–21:45</time> | Typ akce: workshop</p>
+                    <h2><a href="program-detail.html">Workshop: Domácí hot dog podle Specialistka na Tofu Klára</a></h2>
+                </header>
+                <p><strong>Místo:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Účinkující:</strong> <a href="ucinkujici-detail.html">Specialistka na Tofu Klára</a> (Šéfkuchař & mistr uzenář)</p>
+                <p>Praktický workshop tvorby vlastního hot dogu, míchání domácí hořčice a správného opékání rohlíku.</p>
+                <p>
+                    <a href="program-detail.html">Detail akce</a> | 
+                    <a href="muj-program.html">+ Přidat do Mého programu</a>
+                </p>
+            </article>
+            </section>
+        </section>
+    </main>
+    <footer>
+        <section aria-labelledby="footer-about-heading">
+            <h2 id="footer-about-heading">Glizzy Fest 2027</h2>
+            <p>
+                Humorný gastronomicko-zábavní festival zasvěcený hot dogu.<br>
+                <time datetime="2027-08-20">20.</time> – <time datetime="2027-08-22">22. srpna 2027</time> · Areál Hořčičná louka, Praha.
+            </p>
+        </section>
+        <nav aria-labelledby="footer-sitemap-heading">
+            <h2 id="footer-sitemap-heading">Hlavní sekce (Sitemapa)</h2>
+            <ul>
+                <li><a href="index.html">Úvodní stránka</a></li>
+                <li><a href="program.html">Program festivalu</a></li>
+                <li><a href="ucinkujici.html">Účinkující (60)</a></li>
+                <li><a href="mista.html">Místa a scény (4)</a></li>
+                <li><a href="stanky.html">Stánky a alergeny</a></li>
+            </ul>
+        </nav>
+        <nav aria-labelledby="footer-info-heading">
+            <h2 id="footer-info-heading">Zapojte se &amp; Informace</h2>
+            <ul>
+                <li><a href="kviz.html">Hot dog kvíz: Je hot dog sendvič?</a></li>
+                <li><a href="muj-program.html">Můj osobní program</a></li>
+                <li><a href="prakticke-informace.html">Praktické informace, pravidla a FAQ</a></li>
+                <li><a href="o-festivalu.html">O festivalu a kontakt (Média / Stánkaři)</a></li>
+            </ul>
+        </nav>
+        <div>
+            <p>© 2027 Glizzy Fest Praha – HTML šablony pro ruční úpravy.</p>
+            <p>Data odvozena z wireframu (3 dny, 4 místa, 60 účinkujících, 60 akcí, 6 stánků).</p>
+        </div>
+    </footer>
+</body>
+</html>

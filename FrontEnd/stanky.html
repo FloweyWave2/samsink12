@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot dog stánky a alergeny | Glizzy Fest 2027</title>
+    <meta name="description" content="Katalog gastro stánků na Glizzy Festu 2027 s podrobným přehledem jídel, cen, pálivosti a EU alergenů.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a href="#main-content">Přeskočit na hlavní obsah</a>
+    <header>
+        <nav aria-label="Hlavní navigace">
+            <div>
+                <a href="index.html">🌭 GF'27 Glizzy Fest</a>
+            </div>
+            <div>
+                <form action="hledani.html" method="get" role="search">
+                    <label for="header-search-input">Hledat na webu:</label>
+                    <input type="search" id="header-search-input" name="q" placeholder="Hledat (např. Kejklíř)...">
+                    <button type="submit">Hledat</button>
+                </form>
+                <a href="muj-program.html">Můj program (2)</a>
+            </div>
+            <ul>
+                <li><a href="index.html">Úvod</a></li>
+                <li><a href="program.html">Program</a></li>
+                <li><a href="ucinkujici.html">Účinkující</a></li>
+                <li><a href="mista.html">Místa</a></li>
+                <li><a href="stanky.html">Stánky</a></li>
+                <li><a href="kviz.html">Kvíz</a></li>
+                <li><a href="prakticke-informace.html">Praktické informace</a></li>
+                <li><a href="o-festivalu.html">O festivalu</a></li>
+            </ul>
+        </nav>
+    </header>
+    <nav aria-label="Drobečková navigace">
+        <ol>
+            <li><a href="index.html">Úvod</a></li>
+            <li aria-current="page">Stánky</li>
+        </ol>
+    </nav>
+    <main id="main-content">
+        <section aria-labelledby="stalls-heading">
+            <h1 id="stalls-heading">Hot dog stánky a nabídka jídla</h1>
+            <p>
+                Vyfiltrujte si stánek přesně podle své chuti, rozpočtu nebo stravovacích omezení. 
+                <strong>Upozornění k alergenům:</strong> Informace o složení a alergenech uvádíme vážně a přehledně dle platné legislativy.
+            </p>
+
+            <!-- Filtry stánků -->
+            <form action="stanky.html" method="get" role="search" aria-label="Filtry stánků s jídlem">
+                <fieldset>
+                    <legend>Filtrovat nabídku stánků</legend>
+
+                    <p>
+                        <label for="filter-stall-type">Typ hot dogu:</label>
+                        <select id="filter-stall-type" name="type">
+                            <option value="all">Všechny typy</option>
+                            <option value="Klasický">Klasický (vídeňský / grilovaný)</option>
+                            <option value="Gourmet &amp; Fusion">Gourmet &amp; Fusion (kimchi, lanýž)</option>
+                            <option value="Rostlinný speciál">Rostlinný / Vegan speciál</option>
+                            <option value="Sladký dezertní">Sladký hot dog</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="filter-stall-spice">Pálivost:</label>
+                        <select id="filter-stall-spice" name="spice">
+                            <option value="all">Jakákoliv pálivost</option>
+                            <option value="Nepálivé">Nepálivé (0/3)</option>
+                            <option value="Jemně pikantní">Jemně pikantní (1/3)</option>
+                            <option value="Pálivé">Pálivé a extrémní (2–3/3)</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="filter-stall-price">Max. cena za kus:</label>
+                        <select id="filter-stall-price" name="maxPrice">
+                            <option value="999">Bez omezení</option>
+                            <option value="110">Do 110 Kč</option>
+                            <option value="150">Do 150 Kč</option>
+                            <option value="200">Do 200 Kč</option>
+                        </select>
+                    </p>
+
+                    <fieldset>
+                        <legend>Stravovací preference a diety:</legend>
+                        <label><input type="checkbox" name="vegan" value="1"> Vegan</label>
+                        <label><input type="checkbox" name="vegetarian" value="1"> Vegetarián</label>
+                        <label><input type="checkbox" name="glutenFree" value="1"> Bez lepku</label>
+                    </fieldset>
+
+                    <p>
+                        <button type="submit">Vyhledat stánky</button>
+                        <a href="stanky.html">Resetovat filtry</a>
+                    </p>
+                </fieldset>
+            </form>
+
+            <!-- Seznam stánků -->
+            <section aria-labelledby="stalls-list-heading">
+                <h2 id="stalls-list-heading">Katalog festivalových stánků</h2>
+
+            <article id="s1">
+                <header>
+                    <p>
+                        <strong>Rostlinný speciál</strong> · Pálivost: Pálivé · Max. cena: do 145 Kč
+                         · Dieta: Vegan, Vegetarián, Bez lepku
+                    </p>
+                    <h2><a href="stanek-detail.html">Zelený Plamen (Vegan & Gluten-Free Chilli Dogs)</a></h2>
+                </header>
+                <p>Specializovaný stánek pro náročné strávníky: kompletně rostlinná (vegan) a 100% bezlepková kuchyně s odděleným grilem, zaměřená na milovníky pálivých chilli omáček.</p>
+                <p><strong>Umístění v areálu:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Obsažené alergeny:</strong> 6 (Sója), 10 (Hořčice), 11 (Sezam)</p>
+                <p><a href="stanek-detail.html">Zobrazit kompletní nabídku stánku, ceník a polohu →</a></p>
+            </article>
+
+            <article id="s2">
+                <header>
+                    <p>
+                        <strong>Klasický</strong> · Pálivost: Nepálivé · Max. cena: do 95 Kč
+                        
+                    </p>
+                    <h2><a href="stanek-detail.html">Staropražský Vídeňák z Udírny</a></h2>
+                </header>
+                <p>Poctivá česká a rakouská klasika. Párky s 92 % masa ve skopovém střívku, které při nakousnutí hlasitě křupnou.</p>
+                <p><strong>Umístění v areálu:</strong> <a href="misto-detail.html">Ulice stánků</a> (Zóna Jih (Gastronomie))</p>
+                <p><strong>Obsažené alergeny:</strong> 1 (Lepek – pšenice), 10 (Hořčice)</p>
+                <p><a href="stanek-detail.html">Zobrazit kompletní nabídku stánku, ceník a polohu →</a></p>
+            </article>
+
+            <article id="s3">
+                <header>
+                    <p>
+                        <strong>Gourmet & Fusion</strong> · Pálivost: Jemně pikantní · Max. cena: do 185 Kč
+                         · Dieta: Vegetarián
+                    </p>
+                    <h2><a href="stanek-detail.html">Kimchi & Lanýž Fusion Lab</a></h2>
+                </header>
+                <p>Gourmet stánek hned u Párkové scény spojující francouzské máslové briošky s asijskou fermentací. Všechny položky lze připravit i ve vegetariánské verzi.</p>
+                <p><strong>Umístění v areálu:</strong> <a href="misto-detail.html">Párková scéna</a> (Zóna Sever)</p>
+                <p><strong>Obsažené alergeny:</strong> 1 (Lepek), 3 (Vejce), 6 (Sója), 7 (Mléko), 11 (Sezam)</p>
+                <p><a href="stanek-detail.html">Zobrazit kompletní nabídku stánku, ceník a polohu →</a></p>
+            </article>
+
+            <article id="s4">
+                <header>
+                    <p>
+                        <strong>Klasický</strong> · Pálivost: Nepálivé · Max. cena: do 130 Kč
+                         · Dieta: Vegetarián, Bez lepku
+                    </p>
+                    <h2><a href="stanek-detail.html">Bezlepkové Nebe u Arény</a></h2>
+                </header>
+                <p>Certifikovaný bezlepkový stánek u Soutěžní arény. Vhodné pro celiaky – v celém stánku se nenachází žádné pšeničné pečivo.</p>
+                <p><strong>Umístění v areálu:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Obsažené alergeny:</strong> 3 (Vejce), 7 (Mléko), 10 (Hořčice)</p>
+                <p><a href="stanek-detail.html">Zobrazit kompletní nabídku stánku, ceník a polohu →</a></p>
+            </article>
+
+            <article id="s5">
+                <header>
+                    <p>
+                        <strong>Gourmet & Fusion</strong> · Pálivost: Pálivé · Max. cena: do 160 Kč
+                         · Dieta: Vegan, Vegetarián
+                    </p>
+                    <h2><a href="stanek-detail.html">Pekelná Hořčice (Extreme Chili Station)</a></h2>
+                </header>
+                <p>Stánek pro milovníky extrémního pálivého jídla. Nabízí veganské seitanové klobásy s nejpálivějšími papričkami světa.</p>
+                <p><strong>Umístění v areálu:</strong> <a href="misto-detail.html">Soutěžní aréna</a> (Zóna Střed)</p>
+                <p><strong>Obsažené alergeny:</strong> 1 (Lepek), 6 (Sója), 10 (Hořčice)</p>
+                <p><a href="stanek-detail.html">Zobrazit kompletní nabídku stánku, ceník a polohu →</a></p>
+            </article>
+
+            <article id="s6">
+                <header>
+                    <p>
+                        <strong>Sladký dezertní</strong> · Pálivost: Nepálivé · Max. cena: do 105 Kč
+                         · Dieta: Vegan, Vegetarián, Bez lepku
+                    </p>
+                    <h2><a href="stanek-detail.html">Sladký Rohlík (Dezerty v kostýmu hot dogu)</a></h2>
+                </header>
+                <p>Vtipná tečka po debatě u Sendvičového tribunálu. Vypadá jako párek s hořčicí a kečupem, ale je to 100% ovocný, veganský a bezlepkový dezert.</p>
+                <p><strong>Umístění v areálu:</strong> <a href="misto-detail.html">Sendvičový tribunál</a> (Zóna Východ (Klidová))</p>
+                <p><strong>Obsažené alergeny:</strong> 6 (Sója)</p>
+                <p><a href="stanek-detail.html">Zobrazit kompletní nabídku stánku, ceník a polohu →</a></p>
+            </article>
+            </section>
+        </section>
+    </main>
+    <footer>
+        <section aria-labelledby="footer-about-heading">
+            <h2 id="footer-about-heading">Glizzy Fest 2027</h2>
+            <p>
+                Humorný gastronomicko-zábavní festival zasvěcený hot dogu.<br>
+                <time datetime="2027-08-20">20.</time> – <time datetime="2027-08-22">22. srpna 2027</time> · Areál Hořčičná louka, Praha.
+            </p>
+        </section>
+        <nav aria-labelledby="footer-sitemap-heading">
+            <h2 id="footer-sitemap-heading">Hlavní sekce (Sitemapa)</h2>
+            <ul>
+                <li><a href="index.html">Úvodní stránka</a></li>
+                <li><a href="program.html">Program festivalu</a></li>
+                <li><a href="ucinkujici.html">Účinkující (60)</a></li>
+                <li><a href="mista.html">Místa a scény (4)</a></li>
+                <li><a href="stanky.html">Stánky a alergeny</a></li>
+            </ul>
+        </nav>
+        <nav aria-labelledby="footer-info-heading">
+            <h2 id="footer-info-heading">Zapojte se &amp; Informace</h2>
+            <ul>
+                <li><a href="kviz.html">Hot dog kvíz: Je hot dog sendvič?</a></li>
+                <li><a href="muj-program.html">Můj osobní program</a></li>
+                <li><a href="prakticke-informace.html">Praktické informace, pravidla a FAQ</a></li>
+                <li><a href="o-festivalu.html">O festivalu a kontakt (Média / Stánkaři)</a></li>
+            </ul>
+        </nav>
+        <div>
+            <p>© 2027 Glizzy Fest Praha – HTML šablony pro ruční úpravy.</p>
+            <p>Data odvozena z wireframu (3 dny, 4 místa, 60 účinkujících, 60 akcí, 6 stánků).</p>
+        </div>
+    </footer>
+</body>
+</html>

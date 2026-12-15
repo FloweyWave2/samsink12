@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail stánku | Glizzy Fest 2027</title>
+    <meta name="description" content="Podrobnosti o nabídce stánku, položky menu, ceny, alergeny a přesné umístění v areálu.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a href="#main-content">Přeskočit na hlavní obsah</a>
+    <header>
+        <nav aria-label="Hlavní navigace">
+            <div>
+                <a href="index.html">🌭 GF'27 Glizzy Fest</a>
+            </div>
+            <div>
+                <form action="hledani.html" method="get" role="search">
+                    <label for="header-search-input">Hledat na webu:</label>
+                    <input type="search" id="header-search-input" name="q" placeholder="Hledat (např. Kejklíř)...">
+                    <button type="submit">Hledat</button>
+                </form>
+                <a href="muj-program.html">Můj program (2)</a>
+            </div>
+            <ul>
+                <li><a href="index.html">Úvod</a></li>
+                <li><a href="program.html">Program</a></li>
+                <li><a href="ucinkujici.html">Účinkující</a></li>
+                <li><a href="mista.html">Místa</a></li>
+                <li><a href="stanky.html">Stánky</a></li>
+                <li><a href="kviz.html">Kvíz</a></li>
+                <li><a href="prakticke-informace.html">Praktické informace</a></li>
+                <li><a href="o-festivalu.html">O festivalu</a></li>
+            </ul>
+        </nav>
+    </header>
+    <nav aria-label="Drobečková navigace">
+        <ol>
+            <li><a href="index.html">Úvod</a></li>
+            <li><a href="stanky.html">Stánky</a></li>
+            <li aria-current="page">Detail stánku</li>
+        </ol>
+    </nav>
+    <main id="main-content">
+        <article aria-labelledby="stall-title">
+            <header>
+                <p><strong>Rostlinný speciál</strong> · Pálivost: 3/3 (Habanero &amp; Jalapeño) · Dieta: 100% Vegan · Vegetarián · Certifikovaně Bez lepku</p>
+                <h1 id="stall-title">Zelený Plamen (Vegan &amp; Gluten-Free Chilli Dogs)</h1>
+            </header>
+
+            <p>
+                Specializovaný stánek pro náročné strávníky: kompletně rostlinná (vegan) a 100% bezlepková kuchyně s odděleným grilem, zaměřená na milovníky poctivých pikantních a chilli omáček.
+            </p>
+
+            <!-- Nabídka a menu -->
+            <section aria-labelledby="stall-menu-heading">
+                <h2 id="stall-menu-heading">Menu a ceník stánku</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Položka menu</th>
+                            <th scope="col">Cena</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ohnivý Habanero Bezlepkáč (100% vegan párek z hrachu, certifikovaná bezlepková brioška, salsa)</td>
+                            <td>145 Kč</td>
+                        </tr>
+                        <tr>
+                            <td>Uzený Chipotle Dog (vegan klobáska, kukuřičný bezlepkový rohlík, nakládané jalapeño)</td>
+                            <td>135 Kč</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Alergeny -->
+            <section aria-labelledby="stall-allergens-heading">
+                <h2 id="stall-allergens-heading">Oficiální přehled alergenů v nabídce stánku</h2>
+                <p><strong>Alergeny dle EU legislativy:</strong> 6 (Sója), 10 (Hořčice), 11 (Sezam)</p>
+                <p>
+                    Informace o prevenci křížové kontaminace najdete v sekci 
+                    <a href="prakticke-informace.html#sec-alergeny">Praktické informace – Alergeny a stravování</a>.
+                </p>
+            </section>
+
+            <!-- Poloha -->
+            <section aria-labelledby="stall-location-heading">
+                <h2 id="stall-location-heading">Poloha stánku v areálu</h2>
+                <p><strong>Scéna / Zóna:</strong> <a href="misto-detail.html">Ulice stánků (Zóna Jih)</a> – Stánek #S1</p>
+                <figure>
+                    <figcaption>[MAPA UMÍSTĚNÍ STÁNKU: Ulice stánků – Zóna Jih]</figcaption>
+                </figure>
+                <p><a href="misto-detail.html">Zobrazit doprovodný program v okolí stánku →</a></p>
+            </section>
+        </article>
+    </main>
+    <footer>
+        <section aria-labelledby="footer-about-heading">
+            <h2 id="footer-about-heading">Glizzy Fest 2027</h2>
+            <p>
+                Humorný gastronomicko-zábavní festival zasvěcený hot dogu.<br>
+                <time datetime="2027-08-20">20.</time> – <time datetime="2027-08-22">22. srpna 2027</time> · Areál Hořčičná louka, Praha.
+            </p>
+        </section>
+        <nav aria-labelledby="footer-sitemap-heading">
+            <h2 id="footer-sitemap-heading">Hlavní sekce (Sitemapa)</h2>
+            <ul>
+                <li><a href="index.html">Úvodní stránka</a></li>
+                <li><a href="program.html">Program festivalu</a></li>
+                <li><a href="ucinkujici.html">Účinkující (60)</a></li>
+                <li><a href="mista.html">Místa a scény (4)</a></li>
+                <li><a href="stanky.html">Stánky a alergeny</a></li>
+            </ul>
+        </nav>
+        <nav aria-labelledby="footer-info-heading">
+            <h2 id="footer-info-heading">Zapojte se &amp; Informace</h2>
+            <ul>
+                <li><a href="kviz.html">Hot dog kvíz: Je hot dog sendvič?</a></li>
+                <li><a href="muj-program.html">Můj osobní program</a></li>
+                <li><a href="prakticke-informace.html">Praktické informace, pravidla a FAQ</a></li>
+                <li><a href="o-festivalu.html">O festivalu a kontakt (Média / Stánkaři)</a></li>
+            </ul>
+        </nav>
+        <div>
+            <p>© 2027 Glizzy Fest Praha – HTML šablony pro ruční úpravy.</p>
+            <p>Data odvozena z wireframu (3 dny, 4 místa, 60 účinkujících, 60 akcí, 6 stánků).</p>
+        </div>
+    </footer>
+</body>
+</html>

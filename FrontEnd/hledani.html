@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Výsledky vyhledávání | Glizzy Fest 2027</title>
+    <meta name="description" content="Výsledky vyhledávání napříč programem, účinkujícími, stánky s občerstvením a festivalovými scénami.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a href="#main-content">Přeskočit na hlavní obsah</a>
+    <header>
+        <nav aria-label="Hlavní navigace">
+            <div>
+                <a href="index.html">🌭 GF'27 Glizzy Fest</a>
+            </div>
+            <div>
+                <form action="hledani.html" method="get" role="search">
+                    <label for="header-search-input">Hledat na webu:</label>
+                    <input type="search" id="header-search-input" name="q" placeholder="Hledat (např. Kejklíř)...">
+                    <button type="submit">Hledat</button>
+                </form>
+                <a href="muj-program.html">Můj program (2)</a>
+            </div>
+            <ul>
+                <li><a href="index.html">Úvod</a></li>
+                <li><a href="program.html">Program</a></li>
+                <li><a href="ucinkujici.html">Účinkující</a></li>
+                <li><a href="mista.html">Místa</a></li>
+                <li><a href="stanky.html">Stánky</a></li>
+                <li><a href="kviz.html">Kvíz</a></li>
+                <li><a href="prakticke-informace.html">Praktické informace</a></li>
+                <li><a href="o-festivalu.html">O festivalu</a></li>
+            </ul>
+        </nav>
+    </header>
+    <nav aria-label="Drobečková navigace">
+        <ol>
+            <li><a href="index.html">Úvod</a></li>
+            <li aria-current="page">Výsledky vyhledávání</li>
+        </ol>
+    </nav>
+    <main id="main-content">
+        <section aria-labelledby="search-heading">
+            <h1 id="search-heading">Výsledky vyhledávání na webu</h1>
+
+            <!-- Vyhledávací formulář -->
+            <form action="hledani.html" method="get" role="search">
+                <p>
+                    <label for="page-search-input">Hledaný výraz:</label>
+                    <input type="search" id="page-search-input" name="q" value="Hořčiční Kejklíři" placeholder="Zadejte jméno kapely, soutěžícího, název stánku nebo akce...">
+                    <button type="submit">Vyhledat na webu</button>
+                </p>
+            </form>
+
+            <p>
+                <strong>Rychlé testovací dotazy:</strong> 
+                <a href="hledani.html?q=Hořčiční+Kejklíři">Hořčiční Kejklíři</a> · 
+                <a href="hledani.html?q=Párkožrout">Párkožrout</a> · 
+                <a href="hledani.html?q=Vegan">Vegan</a>
+            </p>
+
+            <section aria-labelledby="results-title">
+                <h2 id="results-title">Výsledky pro dotaz „Hořčiční Kejklíři“</h2>
+
+                <!-- Nalezení účinkující -->
+                <section aria-labelledby="found-performers-heading">
+                    <h3 id="found-performers-heading">Nalezení účinkující (1)</h3>
+                    <article>
+                        <h4><a href="ucinkujici-detail.html">Hořčiční Kejklíři</a></h4>
+                        <p><strong>Kategorie:</strong> Kapela v kostýmu párku</p>
+                        <p>Energická kapela vystupující výhradně v pěnových kostýmech obřích uzenin a rohlíků...</p>
+                        <p><a href="ucinkujici-detail.html">Zobrazit profil účinkujícího →</a></p>
+                    </article>
+                </section>
+
+                <!-- Nalezené programové bloky -->
+                <section aria-labelledby="found-program-heading">
+                    <h3 id="found-program-heading">Nalezené programové položky (1)</h3>
+                    <article>
+                        <h4><a href="program-detail.html">Koncert v kostýmech: Hořčiční Kejklíři</a></h4>
+                        <p>Pátek 20. 8. (13:00–14:00) · Párková scéna · koncert</p>
+                        <p><a href="program-detail.html">Detail akce v programu →</a></p>
+                    </article>
+                </section>
+
+                <!-- Nalezené stánky -->
+                <section aria-labelledby="found-stalls-heading">
+                    <h3 id="found-stalls-heading">Nalezené stánky s jídlem (1)</h3>
+                    <article>
+                        <h4><a href="stanek-detail.html">Pekelná Hořčice (Extreme Chili Station)</a></h4>
+                        <p>Gourmet &amp; Fusion · Pálivé · Zóna Střed (u Soutěžní arény)</p>
+                        <p><a href="stanek-detail.html">Detail stánku a menu →</a></p>
+                    </article>
+                </section>
+
+                <!-- Nalezená místa -->
+                <section aria-labelledby="found-places-heading">
+                    <h3 id="found-places-heading">Nalezená místa a scény (1)</h3>
+                    <article>
+                        <h4><a href="misto-detail.html">Párková scéna</a></h4>
+                        <p>Zóna Sever · Hlavní hudební stage</p>
+                        <p><a href="misto-detail.html">Detail scény a mapa →</a></p>
+                    </article>
+                </section>
+            </section>
+        </section>
+    </main>
+    <footer>
+        <section aria-labelledby="footer-about-heading">
+            <h2 id="footer-about-heading">Glizzy Fest 2027</h2>
+            <p>
+                Humorný gastronomicko-zábavní festival zasvěcený hot dogu.<br>
+                <time datetime="2027-08-20">20.</time> – <time datetime="2027-08-22">22. srpna 2027</time> · Areál Hořčičná louka, Praha.
+            </p>
+        </section>
+        <nav aria-labelledby="footer-sitemap-heading">
+            <h2 id="footer-sitemap-heading">Hlavní sekce (Sitemapa)</h2>
+            <ul>
+                <li><a href="index.html">Úvodní stránka</a></li>
+                <li><a href="program.html">Program festivalu</a></li>
+                <li><a href="ucinkujici.html">Účinkující (60)</a></li>
+                <li><a href="mista.html">Místa a scény (4)</a></li>
+                <li><a href="stanky.html">Stánky a alergeny</a></li>
+            </ul>
+        </nav>
+        <nav aria-labelledby="footer-info-heading">
+            <h2 id="footer-info-heading">Zapojte se &amp; Informace</h2>
+            <ul>
+                <li><a href="kviz.html">Hot dog kvíz: Je hot dog sendvič?</a></li>
+                <li><a href="muj-program.html">Můj osobní program</a></li>
+                <li><a href="prakticke-informace.html">Praktické informace, pravidla a FAQ</a></li>
+                <li><a href="o-festivalu.html">O festivalu a kontakt (Média / Stánkaři)</a></li>
+            </ul>
+        </nav>
+        <div>
+            <p>© 2027 Glizzy Fest Praha – HTML šablony pro ruční úpravy.</p>
+            <p>Data odvozena z wireframu (3 dny, 4 místa, 60 účinkujících, 60 akcí, 6 stánků).</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glizzy Fest 2027 – Interaktivní Wireframe & Sitemapa</title>
+    <meta name="description" content="Oficiální informační web humorného gastronomicko-zábavního festivalu Glizzy Fest 2027 v areálu Hořčičná louka, Praha (20.–22. srpna 2027).">
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Strukturovaná data (JSON-LD) dle požadavků SEO/AEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Festival",
+      "name": "Glizzy Fest 2027",
+      "startDate": "2027-08-20T12:00",
+      "endDate": "2027-08-22T22:00",
+      "location": {
+        "@type": "Place",
+        "name": "Areál Hořčičná louka",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Praha",
+          "addressCountry": "CZ"
+        }
+      },
+      "description": "Humorný gastronomicko-zábavní festival zasvěcený hot dogu. Soutěže v jedení, koncerty v kostýmech párků, debaty a stánky."
+    }
+    </script>
+
+    <style>
+        /* Jednoduchý wireframe styl s vysokým kontrastem (WCAG 2.0 AA) */
+        :root {
+            --wf-bg: #f8f9fa;
+            --wf-surface: #ffffff;
+            --wf-border: #212529;
+            --wf-muted: #495057;
+            --wf-accent: #e9ecef;
+            --wf-highlight: #fff3cd;
+        }
+
+        body {
+            background-color: var(--wf-bg);
+            color: #212529;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Wireframe ohraničení a boxy */
+        .wf-box {
+            background-color: var(--wf-surface);
+            border: 2px solid var(--wf-border);
+            border-radius: 4px;
+        }
+
+        .wf-box-dashed {
+            background-color: var(--wf-accent);
+            border: 2px dashed #6c757d;
+            border-radius: 4px;
+        }
+
+        /* Zástupný box pro obrázky/mapy ve wireframu */
+        .wf-img-placeholder {
+            background: repeating-linear-gradient(
+                45deg,
+                #e9ecef,
+                #e9ecef 10px,
+                #dee2e6 10px,
+                #dee2e6 20px
+            );
+            border: 2px solid var(--wf-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #212529;
+            font-weight: 600;
+            text-align: center;
+            padding: 1rem;
+            min-height: 160px;
+        }
+
+        /* Zvýraznění aktivní položky navigace */
+        .nav-link.active-wf {
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            background-color: var(--wf-accent);
+            border-radius: 4px;
+        }
+
+        /* Tlačítka ve wireframe stylu */
+        .btn-wf-primary {
+            background-color: #212529;
+            color: #ffffff;
+            border: 2px solid #212529;
+            font-weight: 600;
+        }
+        .btn-wf-primary:hover, .btn-wf-primary:focus {
+            background-color: #000000;
+            color: #ffffff;
+            outline: 3px solid #0d6efd;
+        }
+
+        .btn-wf-outline {
+            background-color: #ffffff;
+            color: #212529;
+            border: 2px solid #212529;
+            font-weight: 600;
+        }
+        .btn-wf-outline:hover, .btn-wf-outline:focus {
+            background-color: #e9ecef;
+            color: #000000;
+        }
+
+        /* Štítek simulované URL adresy ze sitemapy */
+        .sitemap-bar {
+            background-color: #212529;
+            color: #ffffff;
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+
+        /* Přístupnost: jasný focus stav pro klávesnici */
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 3px solid #0d6efd !important;
+            outline-offset: 2px;
+        }
+
+        /* Skrytí neaktivních stránek (SPA přepínání sitemapy) */
+        .wf-view {
+            display: none;
+        }
+        .wf-view.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Skip link pro přístupnost (WCAG 2.0 AA) -->
+    <a href="#main-content" class="visually-hidden-focusable bg-dark text-white p-2 position-absolute top-0 start-0 z-3">
+        Přeskočit na hlavní obsah
+    </a>
+
+    <!-- HLAVNÍ ZÁHLAVÍ A NAVIGACE (Sekce 5.2: Na mobilu vyhledávání a Můj program vždy viditelné v záhlaví) -->
+    <header class="bg-white border-bottom border-dark border-2 sticky-top">
+        <nav class="navbar navbar-expand-lg py-2" aria-label="Hlavní navigace">
+            <div class="container">
+                <!-- Logo / Název festivalu -->
+                <a class="navbar-brand fw-bold fs-4 text-dark d-flex align-items-center gap-2 me-2" href="#index" onclick="navigate('index'); return false;">
+                    <span class="border border-2 border-dark px-2 py-1 bg-light">🌭 GF'27</span>
+                    <span class="d-none d-sm-inline">Glizzy Fest</span>
+                </a>
+
+                <!-- Vždy viditelné prvky na mobilu i desktopu: Můj program + Hledání + Hamburger (Sekce 5.2) -->
+                <div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-2">
+                    <!-- Vyhledávací pole v záhlaví (P8, F2) -->
+                    <form class="d-flex" role="search" onsubmit="handleHeaderSearch(event)">
+                        <label for="header-search-input" class="visually-hidden">Hledat účinkující, program nebo stánek</label>
+                        <div class="input-group input-group-sm">
+                            <input id="header-search-input" class="form-control border-dark" type="search" placeholder="Hledat (např. Kejklíř)..." aria-label="Hledat">
+                            <button class="btn btn-wf-outline" type="submit" title="Vyhledat">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                                <span class="visually-hidden">Hledat</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Tlačítko Můj program (vždy viditelné v záhlaví) -->
+                    <a href="#muj-program" onclick="navigate('muj-program'); return false;" class="btn btn-sm btn-wf-primary position-relative text-nowrap" aria-label="Můj uložený program">
+                        <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                        <span class="d-none d-md-inline ms-1">Můj program</span>
+                        <span class="ms-1">(<span id="my-program-badge">0</span>)</span>
+                        <span id="my-program-conflict-badge" class="fw-bold text-warning ms-1 d-none" title="Kolize v programu!">!</span>
+                    </a>
+
+                    <!-- Tlačítko rozbalovacího menu na mobilu -->
+                    <button class="navbar-toggler border-2 border-dark" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Přepnout navigaci">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+
+                <!-- Rozbalovací část hlavní navigace -->
+                <div class="collapse navbar-collapse order-lg-2" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 mt-2 mt-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark px-2" data-nav="program" href="#program" onclick="navigate('program'); return false;">Program</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark px-2" data-nav="ucinkujici" href="#ucinkujici" onclick="navigate('ucinkujici'); return false;">Účinkující</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark px-2" data-nav="mista" href="#mista" onclick="navigate('mista'); return false;">Místa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark px-2" data-nav="stanky" href="#stanky" onclick="navigate('stanky'); return false;">Stánky</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark px-2" data-nav="prakticke-informace" href="#prakticke-informace" onclick="navigate('prakticke-informace'); return false;">Praktické informace</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Drobečková navigace (zobrazuje se na detailních stránkách dle sekce 5.2) -->
+    <div id="breadcrumb-container" class="bg-light border-bottom border-secondary py-2 d-none">
+        <div class="container">
+            <nav aria-label="Drobečková navigace">
+                <ol class="breadcrumb mb-0 small" id="breadcrumb-list">
+                    <!-- Generováno dynamicky -->
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- HLAVNÍ OBSAH WEBU -->
+    <main id="main-content" class="flex-grow-1 py-4">
+        <div class="container">
+
+            <!-- ================================================================= -->
+            <!-- P1: ÚVODNÍ STRÁNKA (index.html)                                   -->
+            <!-- ================================================================= -->
+            <div id="view-index" class="wf-view active">
+                <!-- Hero sekce (Identita festivalu, datum, místo, CTA) -->
+                <section class="wf-box p-4 p-md-5 mb-4" aria-labelledby="hero-heading">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-7">
+                            <h1 id="hero-heading" class="display-5 fw-bold mb-2">Glizzy Fest 2027: Festival, kde je párek v rohlíku středem vesmíru</h1>
+                            <div class="d-inline-block border border-dark bg-light px-2 py-1 fw-bold small mb-3">
+                                <time datetime="2027-08-20">20.</time> – <time datetime="2027-08-22">22. srpna 2027</time> (Pá–Ne) · Areál Hořčičná louka, Praha
+                            </div>
+                            <p class="lead mb-4">
+                                Tři dny profesionálního pojídání hot dogů na čas, koncertů kapel v kostýmech párků, filozofických debat v Sendvičovém tribunálu a více než 20 unikátních stánků (včetně vegan a bezlepkových speciálů).
+                            </p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="#program" onclick="navigate('program'); return false;" class="btn btn-wf-primary btn-lg">
+                                    <i class="bi bi-calendar3 me-1" aria-hidden="true"></i> Prozkoumat program
+                                </a>
+                                <a href="#stanky" onclick="navigate('stanky'); return false;" class="btn btn-wf-outline btn-lg">
+                                    <i class="bi bi-shop me-1" aria-hidden="true"></i> Najít stánek s jídlem
+                                </a>
+                                <a href="#prakticke-informace" onclick="navigate('prakticke-informace', 'sec-vstupenky'); return false;" class="btn btn-wf-outline btn-lg">
+                                    Vstupenky a doprava
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="wf-img-placeholder" style="min-height: 240px;">
+                                <div>
+                                    <i class="bi bi-image fs-1 d-block mb-2" aria-hidden="true"></i>
+                                    [WIREFRAME ILUSTRACE]<br>
+                                    Obří hot dog na pódiu, kapela v kostýmech párků a jásající dav v Areálu Hořčičná louka
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- F6: Pohled „Dnes / Právě probíhá“ (Simulace přímo v areálu) -->
+                <section class="wf-box p-4 mb-4 bg-white" aria-labelledby="now-playing-heading">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2 border-bottom border-dark pb-2">
+                        <div>
+                            <h2 id="now-playing-heading" class="h4 fw-bold d-inline mb-0">Dnes v areálu / Právě probíhá a nejbližší akce</h2>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="sim-day-select" class="small fw-bold mb-0">Simulovaný čas v areálu:</label>
+                            <select id="sim-day-select" class="form-select form-select-sm border-dark w-auto" onchange="renderNowPlaying()">
+                                <option value="Pátek 20. 8.|17:30">Pátek 20. 8. (17:30)</option>
+                                <option value="Sobota 21. 8.|14:15" selected>Sobota 21. 8. (14:15)</option>
+                                <option value="Neděle 22. 8.|13:00">Neděle 22. 8. (13:00)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="now-playing-container" class="row g-3">
+                        <!-- Dynamicky generováno z data.json -->
+                    </div>
+                </section>
+
+                <!-- Rychlé rozcestníky pro cílové skupiny (3.1, 3.2, 3.3) + Kvíz (F7) -->
+                <div class="row g-4 mb-4">
+                    <!-- Kvíz CTA (F7) -->
+                    <div class="col-md-6">
+                        <section class="wf-box p-4 h-100 d-flex flex-column justify-content-between" aria-labelledby="quiz-promo-heading">
+                            <div>
+                                <h2 id="quiz-promo-heading" class="h4 fw-bold">Je hot dog sendvič? Rozhodněte spor století!</h2>
+                                <p class="text-secondary">
+                                    Otevřené pečivo, uvnitř náplň... dělá to z párku v rohlíku sendvič, nebo spíš příbuzného mexického taca? Vyplňte 4 rychlé otázky a zjistěte svůj ideologický tábor před návštěvou Sendvičového tribunálu.
+                                </p>
+                            </div>
+                            <div>
+                                <a href="#kviz" onclick="navigate('kviz'); return false;" class="btn btn-wf-primary">
+                                    Spustit Hot dog kvíz <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Rychlý filtr jídla pro hladové návštěvníky (3.3) -->
+                    <div class="col-md-6">
+                        <section class="wf-box p-4 h-100 d-flex flex-column justify-content-between" aria-labelledby="food-promo-heading">
+                            <div>
+                                <h2 id="food-promo-heading" class="h4 fw-bold">Máte hlad nebo přísnou dietu?</h2>
+                                <p class="text-secondary">
+                                    Ať už hledáte extrémní chilli výzvu, 100% veganský párek, nebo certifikovaný bezlepkový rohlík, v Ulici stánků si vyberete. Všechny stánky mají jasně vyznačené alergeny.
+                                </p>
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <button type="button" class="btn btn-sm btn-wf-outline" onclick="quickFilterStalls('vegan')">Vegan stánky</button>
+                                    <button type="button" class="btn btn-sm btn-wf-outline" onclick="quickFilterStalls('glutenFree')">Bez lepku</button>
+                                    <button type="button" class="btn btn-sm btn-wf-outline" onclick="quickFilterStalls('spicy')">Pálivé speciály</button>
+                                </div>
+                            </div>
+                            <div>
+                                <a href="#stanky" onclick="navigate('stanky'); return false;" class="btn btn-wf-outline">
+                                    Zobrazit všechny stánky a alergeny
+                                </a>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Ukázka vybraných účinkujících (3.1) -->
+                <section class="wf-box p-4" aria-labelledby="featured-performers-heading">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 id="featured-performers-heading" class="h4 fw-bold mb-0">Hvězdy letošního ročníku (Ukázka účinkujících)</h2>
+                        <a href="#ucinkujici" onclick="navigate('ucinkujici'); return false;" class="btn btn-sm btn-wf-outline">Všichni účinkující (60)</a>
+                    </div>
+                    <div id="featured-performers-grid" class="row g-3">
+                        <!-- Dynamicky generováno -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- P2: PROGRAM (program.html) + F1 (Filtry) + F3 (Můj program)       -->
+            <!-- ================================================================= -->
+            <div id="view-program" class="wf-view">
+                <section aria-labelledby="program-heading">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <div>
+                            <h1 id="program-heading" class="h2 fw-bold mb-1">Program festivalu (Pátek – Neděle)</h1>
+                            <p class="text-secondary mb-0">Souběžný program na 4 místech. Uložte si vybrané akce do „Mého programu“ – web vás automaticky upozorní na případné časové překryvy.</p>
+                        </div>
+                        <a href="#muj-program" onclick="navigate('muj-program'); return false;" class="btn btn-wf-primary">
+                            <i class="bi bi-calendar-check me-1" aria-hidden="true"></i> Přejít do Mého programu
+                        </a>
+                    </div>
+
+                    <!-- F1: Filtry programu podle dne, místa a typu -->
+                    <form class="wf-box p-3 mb-4 bg-light" role="region" aria-label="Filtry programu" onsubmit="handleProgramFilterSubmit(event)">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-3">
+                                <label for="filter-prog-day" class="form-label fw-bold small mb-1">Den konání:</label>
+                                <select id="filter-prog-day" name="day" class="form-select border-dark">
+                                    <option value="all">Všechny dny (Pá–Ne)</option>
+                                    <option value="Pátek 20. 8.">Pátek 20. 8. 2027</option>
+                                    <option value="Sobota 21. 8.">Sobota 21. 8. 2027</option>
+                                    <option value="Neděle 22. 8.">Neděle 22. 8. 2027</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filter-prog-place" class="form-label fw-bold small mb-1">Místo / Scéna:</label>
+                                <select id="filter-prog-place" name="place" class="form-select border-dark">
+                                    <option value="all">Všechna místa (4)</option>
+                                    <option value="m1">Párková scéna (Koncerty)</option>
+                                    <option value="m2">Soutěžní aréna (Soutěže)</option>
+                                    <option value="m3">Sendvičový tribunál (Debaty)</option>
+                                    <option value="m4">Ulice stánků (Workshopy/Ochutnávky)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small mb-1 d-block">Typ akce (můžete zaškrtnout více):</label>
+                                <div class="d-flex flex-wrap gap-2" id="filter-prog-types">
+                                    <div class="form-check form-check-inline m-0">
+                                        <input class="form-check-input border-dark" type="checkbox" name="type" id="type-soutez" value="soutěž">
+                                        <label class="form-check-label small" for="type-soutez">Soutěž</label>
+                                    </div>
+                                    <div class="form-check form-check-inline m-0">
+                                        <input class="form-check-input border-dark" type="checkbox" name="type" id="type-koncert" value="koncert">
+                                        <label class="form-check-label small" for="type-koncert">Koncert</label>
+                                    </div>
+                                    <div class="form-check form-check-inline m-0">
+                                        <input class="form-check-input border-dark" type="checkbox" name="type" id="type-debata" value="debata">
+                                        <label class="form-check-label small" for="type-debata">Debata</label>
+                                    </div>
+                                    <div class="form-check form-check-inline m-0">
+                                        <input class="form-check-input border-dark" type="checkbox" name="type" id="type-workshop" value="workshop">
+                                        <label class="form-check-label small" for="type-workshop">Workshop</label>
+                                    </div>
+                                    <div class="form-check form-check-inline m-0">
+                                        <input class="form-check-input border-dark" type="checkbox" name="type" id="type-ochutnavka" value="ochutnávka">
+                                        <label class="form-check-label small" for="type-ochutnavka">Ochutnávka</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-sm btn-wf-primary flex-grow-1">
+                                        Vyhledat
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-wf-outline" onclick="resetProgramFilters()">
+                                        Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Seznam programových položek -->
+                    <div id="program-list-container" class="row g-3">
+                        <!-- Dynamicky generováno -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- DETAIL PROGRAMOVÉ POLOŽKY (program-detail.html?id=…)              -->
+            <!-- ================================================================= -->
+            <div id="view-program-detail" class="wf-view">
+                <article id="program-detail-content" class="wf-box p-4">
+                    <!-- Dynamicky generováno -->
+                </article>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- P3: ÚČINKUJÍCÍ – SEZNAM (ucinkujici.html)                         -->
+            <!-- ================================================================= -->
+            <div id="view-ucinkujici" class="wf-view">
+                <section aria-labelledby="performers-heading">
+                    <h1 id="performers-heading" class="h2 fw-bold mb-2">Účinkující (Kapely, soutěžící, debatéři a kuchaři)</h1>
+                    <p class="text-secondary mb-3">Přehled všech 60 osobností a kapel v kostýmech párků, které potkáte na Glizzy Festu 2027.</p>
+
+                    <!-- Filtr podle typu účinkujícího + hledání jména -->
+                    <form class="wf-box p-3 mb-4 bg-light" onsubmit="handlePerformersFilterSubmit(event)">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-5">
+                                <label for="filter-perf-search" class="form-label fw-bold small mb-1">Hledat podle jména účinkujícího:</label>
+                                <input type="search" id="filter-perf-search" name="q" class="form-control border-dark" placeholder="Např. Hořčiční Kejklíři, Kobayashi...">
+                            </div>
+                            <div class="col-md-5">
+                                <label for="filter-perf-role" class="form-label fw-bold small mb-1">Filtrovat podle kategorie:</label>
+                                <select id="filter-perf-role" name="role" class="form-select border-dark">
+                                    <option value="all">Všechny kategorie (60)</option>
+                                    <option value="Kapela v kostýmu párku">Kapely v kostýmech párků</option>
+                                    <option value="Profesionální jedlík">Profesionální soutěžící v jedení</option>
+                                    <option value="Debatér & filozof pečiva">Debatéři („Je hot dog sendvič?“)</option>
+                                    <option value="Šéfkuchař & mistr uzenář">Kuchaři a lektoři workshopů</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-wf-primary flex-grow-1">Vyhledat</button>
+                                    <button type="button" class="btn btn-wf-outline px-3" onclick="resetPerformersFilter()" title="Zrušit filtr" aria-label="Zrušit filtr">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div id="performers-list-container" class="row g-3">
+                        <!-- Dynamicky generováno -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- P4: ÚČINKUJÍCÍ – DETAIL (ucinkujici-detail.html?id=…)             -->
+            <!-- ================================================================= -->
+            <div id="view-ucinkujici-detail" class="wf-view">
+                <article id="performer-detail-content" class="wf-box p-4">
+                    <!-- Dynamicky generováno -->
+                </article>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- P5: MÍSTA A SCÉNY – SEZNAM (mista.html)                           -->
+            <!-- ================================================================= -->
+            <div id="view-mista" class="wf-view">
+                <section aria-labelledby="places-heading">
+                    <h1 id="places-heading" class="h2 fw-bold mb-2">Místa a scény v Areálu Hořčičná louka</h1>
+                    <p class="text-secondary mb-4">Festival probíhá souběžně na čtyřech hlavních místech. Kliknutím na místo zobrazíte jeho program a stánky v okolí.</p>
+
+                    <!-- Schematická wireframe mapa areálu -->
+                    <div class="wf-box p-4 mb-4 bg-white">
+                        <h2 class="h5 fw-bold mb-3"><i class="bi bi-map me-1" aria-hidden="true"></i> Orientační mapa areálu</h2>
+                        <div class="wf-img-placeholder" style="min-height: 280px;">
+                            <div>
+                                <i class="bi bi-map fs-1 d-block mb-2" aria-hidden="true"></i>
+                                [OBRÁZEK: ORIENTAČNÍ MAPA AREÁLU HOŘČIČNÁ LOUKA]
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="places-list-container" class="row g-4">
+                        <!-- Dynamicky generováno -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- DETAIL MÍSTA (misto-detail.html?id=…)                             -->
+            <!-- ================================================================= -->
+            <div id="view-misto-detail" class="wf-view">
+                <article id="place-detail-content" class="wf-box p-4">
+                    <!-- Dynamicky generováno -->
+                </article>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- P6: STÁNKY (stanky.html) + F4 (Filtr podle typu, pálivosti, diety)-->
+            <!-- ================================================================= -->
+            <div id="view-stanky" class="wf-view">
+                <section aria-labelledby="stalls-heading">
+                    <h1 id="stalls-heading" class="h2 fw-bold mb-2">Hot dog stánky a nabídka jídla</h1>
+                    <p class="text-secondary mb-3">
+                        Vyfiltrujte si stánek přesně podle své chuti, rozpočtu nebo stravovacích omezení. 
+                        <strong>Upozornění k alergenům:</strong> Informace o složení a alergenech uvádíme vážně a přehledně dle platné legislativy.
+                    </p>
+
+                    <!-- F4: Filtr stánků -->
+                    <form class="wf-box p-3 mb-4 bg-light" role="region" aria-label="Filtry stánků s jídlem" onsubmit="handleStallsFilterSubmit(event)">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-md-3">
+                                <label for="filter-stall-type" class="form-label fw-bold small mb-1">Typ hot dogu:</label>
+                                <select id="filter-stall-type" name="type" class="form-select border-dark">
+                                    <option value="all">Všechny typy</option>
+                                    <option value="Klasický">Klasický (vídeňský / grilovaný)</option>
+                                    <option value="Gourmet & Fusion">Gourmet & Fusion (kimchi, lanýž)</option>
+                                    <option value="Rostlinný speciál">Rostlinný / Vegan speciál</option>
+                                    <option value="Sladký dezertní">Sladký hot dog</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="filter-stall-spice" class="form-label fw-bold small mb-1">Pálivost:</label>
+                                <select id="filter-stall-spice" name="spice" class="form-select border-dark">
+                                    <option value="all">Jakákoliv pálivost</option>
+                                    <option value="Nepálivé">Nepálivé (0/3)</option>
+                                    <option value="Jemně pikantní">Jemně pikantní (1/3)</option>
+                                    <option value="Pálivé">Pálivé a extrémní (2–3/3)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="filter-stall-price" class="form-label fw-bold small mb-1">Max. cena za kus:</label>
+                                <select id="filter-stall-price" name="maxPrice" class="form-select border-dark">
+                                    <option value="999">Bez omezení</option>
+                                    <option value="110">Do 110 Kč</option>
+                                    <option value="150">Do 150 Kč</option>
+                                    <option value="200">Do 200 Kč</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <span class="form-label fw-bold small mb-1 d-block">Stravovací omezení:</span>
+                                <div class="d-flex flex-wrap gap-3 pt-1">
+                                    <div class="form-check m-0">
+                                        <input class="form-check-input border-dark" type="checkbox" name="vegan" id="diet-vegan">
+                                        <label class="form-check-label fw-semibold small" for="diet-vegan">Vegan</label>
+                                    </div>
+                                    <div class="form-check m-0">
+                                        <input class="form-check-input border-dark" type="checkbox" name="vegetarian" id="diet-vegetarian">
+                                        <label class="form-check-label fw-semibold small" for="diet-vegetarian">Vegetarián</label>
+                                    </div>
+                                    <div class="form-check m-0">
+                                        <input class="form-check-input border-dark" type="checkbox" name="glutenFree" id="diet-gf">
+                                        <label class="form-check-label fw-semibold small" for="diet-gf">Bez lepku</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-wf-primary flex-grow-1">Vyhledat</button>
+                                    <button type="button" class="btn btn-wf-outline px-3" onclick="resetStallsFilter()" title="Zrušit filtr" aria-label="Zrušit filtr">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div id="stalls-list-container" class="row g-3">
+                        <!-- Dynamicky generováno -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- DETAIL STÁNKU (stanek-detail.html?id=…)                           -->
+            <!-- ================================================================= -->
+            <div id="view-stanek-detail" class="wf-view">
+                <article id="stall-detail-content" class="wf-box p-4">
+                    <!-- Dynamicky generováno -->
+                </article>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- F7: HOT DOG KVÍZ (kviz.html)                                      -->
+            <!-- ================================================================= -->
+            <div id="view-kviz" class="wf-view">
+                <section class="wf-box p-4 mx-auto" style="max-width: 780px;" aria-labelledby="quiz-heading">
+                    <h1 id="quiz-heading" class="h2 fw-bold mb-2">Kvíz: Je hot dog sendvič?</h1>
+                    <p class="text-secondary mb-4">
+                        Hlavní filozofická otázka Glizzy Festu rozděluje rodiny i šéfkuchaře. Odpovězte na 4 otázky a zjistěte, jaký je váš oficiální postoj (výsledek se vyhodnotí přímo ve vašem prohlížeči).
+                    </p>
+
+                    <form id="quiz-form" onsubmit="evaluateQuiz(event)">
+                        <div class="mb-4 p-3 border border-dark bg-light">
+                            <fieldset>
+                                <legend class="h6 fw-bold mb-2">1. Když se rohlík u hot dogu dole nechtěně prořízne na dvě oddělené půlky, co držíte v ruce?</legend>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input border-dark" type="radio" name="q1" id="q1a" value="purist" required>
+                                    <label class="form-check-label" for="q1a">Pořád je to hot dog, jen technicky poškozený. Sendvič to nikdy nebude.</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input border-dark" type="radio" name="q1" id="q1b" value="sandwich">
+                                    <label class="form-check-label" for="q1b">Důkaz, že to byl od začátku podlouhlý sendvič se spojeným pantem!</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input border-dark" type="radio" name="q1" id="q1c" value="taco">
+                                    <label class="form-check-label" for="q1c">Dokud držel pohromadě z 3 stran, šlo podle pravidla krychle o mexické taco.</label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="mb-4 p-3 border border-dark bg-light">
+                            <fieldset>
+                                <legend class="h6 fw-bold mb-2">2. Kdybyste si v restauraci objednali „Tajemný sendvič šéfkuchaře“ a přinesli vám párek v rohlíku s hořčicí:</legend>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input border-dark" type="radio" name="q2" id="q2a" value="purist" required>
+                                    <label class="form-check-label" for="q2a">Žádal(a) bych vrácení peněz. Hot dog je samostatná gastronomická kategorie.</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input border-dark" type="radio" name="q2" id="q2b" value="sandwich">
+                                    <label class="form-check-label" for="q2b">Uznale bych pokýval(a) hlavou – maso v pečivu rovná se sendvič.</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input border-dark" type="radio" name="q2" id="q2c" value="taco">
+                                    <label class="form-check-label" for="q2c">Zeptal(a) bych se, proč do toho taca dali pšeničný rohlík místo tortilly.</label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="mb-4 p-3 border border-dark bg-light">
+                            <fieldset>
+                                <legend class="h6 fw-bold mb-2">3. Co je podle vás rozhodující pro definici sendviče?</legend>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input border-dark" type="radio" name="q3" id="q3a" value="purist" required>
+                                    <label class="form-check-label" for="q3a">Dva samostatné krajíce chleba a krájená náplň. Válec v rohlíku tam nepatří.</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input border-dark" type="radio" name="q3" id="q3b" value="sandwich">
+                                    <label class="form-check-label" for="q3b">Funkce: pečivo slouží jako jedlý obal, aby si strávník neušpinil prsty od náplně.</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input border-dark" type="radio" name="q3" id="q3c" value="taco">
+                                    <label class="form-check-label" for="q3c">Geometrie škrobu! Cokoliv ve tvaru písmene „U“ je strukturálně taco.</label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="mb-4 p-3 border border-dark bg-light">
+                            <fieldset>
+                                <legend class="h6 fw-bold mb-2">4. Jak držíte hot dog při konzumaci?</legend>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input border-dark" type="radio" name="q4" id="q4a" value="purist" required>
+                                    <label class="form-check-label" for="q4a">Klasicky shora či zespodu, přesně tak, jak velí tradice stánků.</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input border-dark" type="radio" name="q4" id="q4b" value="sandwich">
+                                    <label class="form-check-label" for="q4b">Vodorovně oběma rukama jako bagetu nebo sub-sendvič.</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input border-dark" type="radio" name="q4" id="q4c" value="taco">
+                                    <label class="form-check-label" for="q4c">S hlavou nakloněnou o 45 stupňů, aby nevypadla obloha.</label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <button type="submit" class="btn btn-wf-primary btn-lg w-100">Vyhodnotit můj názor</button>
+                    </form>
+
+                    <!-- Výsledek kvízu -->
+                    <div id="quiz-result-box" class="mt-4 p-4 border border-2 border-dark bg-warning-subtle d-none" role="status" aria-live="polite">
+                        <!-- Dynamicky doplněno po odeslání -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- F3 + F5: MŮJ PROGRAM (muj-program.html)                           -->
+            <!-- ================================================================= -->
+            <div id="view-muj-program" class="wf-view">
+                <section aria-labelledby="my-prog-heading">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <div>
+                            <h1 id="my-prog-heading" class="h2 fw-bold mb-1">Můj osobní program</h1>
+                            <p class="text-secondary mb-0">Položky jsou uložené přímo ve vašem prohlížeči bez nutnosti registrace (F3) a seřazené podle času.</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-wf-outline" onclick="loadDemoScenarioS1()">
+                                <i class="bi bi-lightning-charge" aria-hidden="true"></i> Načíst ukázku kolize (Scénář S1)
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-danger border-2" onclick="clearMyProgram()">
+                                Vyčistit můj program
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- F5: Upozornění na překrývání položek v Mém programu -->
+                    <div id="conflict-alert-box" class="alert alert-danger border-2 border-dark d-none" role="alert">
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="bi bi-exclamation-triangle-fill fs-4" aria-hidden="true"></i>
+                            <div>
+                                <h2 class="h5 fw-bold mb-1">Pozor: Časové překrývání ve vašem programu! (Funkce F5)</h2>
+                                <p class="mb-0 small" id="conflict-alert-details">
+                                    Některé vybrané akce probíhají ve stejný den a čas. Zkontrolujte červeně označené položky níže.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="my-program-container">
+                        <!-- Dynamicky generováno -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- P7: PRAKTICKÉ INFORMACE (prakticke-informace.html)                -->
+            <!-- ================================================================= -->
+            <div id="view-prakticke-informace" class="wf-view">
+                <section aria-labelledby="practical-heading">
+                    <h1 id="practical-heading" class="h2 fw-bold mb-3">Praktické informace, pravidla a alergeny</h1>
+                    
+                    <!-- Rychlá kotvící podnavigace na stránce dle sitemapy 5.1 -->
+                    <nav class="wf-box p-3 mb-4 bg-light" aria-label="Sekce praktických informací">
+                        <span class="fw-bold small me-2">Rychlý přechod na sekci:</span>
+                        <div class="d-inline-flex flex-wrap gap-2">
+                            <a href="#sec-doprava" class="btn btn-sm btn-wf-outline">1. Doprava a příjezd</a>
+                            <a href="#sec-vstupenky" class="btn btn-sm btn-wf-outline">2. Vstupenky</a>
+                            <a href="#sec-alergeny" class="btn btn-sm btn-wf-outline">3. Alergeny a stravování</a>
+                            <a href="#sec-pravidla" class="btn btn-sm btn-wf-outline">4. Pravidla soutěží a areálu</a>
+                            <a href="#sec-faq" class="btn btn-sm btn-wf-outline">5. Často kladené otázky (FAQ)</a>
+                            <a href="#sec-kontakty" class="btn btn-sm btn-wf-outline">6. Kontakty</a>
+                        </div>
+                    </nav>
+
+                    <div class="row g-4">
+                        <!-- Doprava a příjezd -->
+                        <div class="col-md-6" id="sec-doprava">
+                            <section class="wf-box p-4 h-100" aria-labelledby="heading-doprava">
+                                <h2 id="heading-doprava" class="h4 fw-bold border-bottom border-dark pb-2">1. Doprava a příjezd</h2>
+                                <address class="mb-3">
+                                    <strong>Místo konání:</strong> Areál Hořčičná louka, Praha 7 (fiktivní festivalový areál u řeky)<br>
+                                    <strong>Hlavní vstup (Entry):</strong> Zóna Západ (hlavní brána a pokladny)<br>
+                                    <strong>GPS:</strong> 50.1050° N, 14.4300° E
+                                </address>
+                                <ul class="mb-0">
+                                    <li><strong>MHD:</strong> Metro C (stanice Nádraží Holešovice) a následně speciální festivalová tramvaj č. 42 (zastávka „Hořčičná louka“ přímo u Zóny Západ).</li>
+                                    <li><strong>Kolo a koloběžky:</strong> Hlídané stojany na kola zdarma přímo u hlavního vstupu (Zóna Západ).</li>
+                                    <li><strong>Bezbariérovost:</strong> Celý areál je na rovině se zpevněnými pojezdovými pásy, bezbariérové toalety jsou u každé ze 4 scén.</li>
+                                </ul>
+                            </section>
+                        </div>
+
+                        <!-- Vstupenky -->
+                        <div class="col-md-6" id="sec-vstupenky">
+                            <section class="wf-box p-4 h-100" aria-labelledby="heading-vstupenky">
+                                <h2 id="heading-vstupenky" class="h4 fw-bold border-bottom border-dark pb-2">2. Vstupenky a kde je koupit</h2>
+                                <table class="table table-bordered border-dark small mb-3">
+                                    <thead class="table-light border-dark">
+                                        <tr>
+                                            <th scope="col">Typ vstupenky</th>
+                                            <th scope="col">Předprodej</th>
+                                            <th scope="col">Na místě</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Jednodenní (Pá / So / Ne)</td>
+                                            <td>350 Kč</td>
+                                            <td>450 Kč</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Celofestivalová (3 dny + 1 klasický hot dog)</td>
+                                            <td>790 Kč</td>
+                                            <td>950 Kč</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Děti do 12 let a držitelé ZTP/P</td>
+                                            <td colspan="2">Zdarma</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="small mb-2">
+                                    <strong>Kde koupit vstupenku:</strong>
+                                    <ul class="mb-0 ps-3">
+                                        <li><strong>Online v předprodeji:</strong> prostřednictvím oficiální festivalové pokladny (GoOut / Ticketportal).</li>
+                                        <li><strong>Na místě (Entry):</strong> na hlavních pokladnách u vstupní brány v <strong>Zóně Západ</strong>.</li>
+                                    </ul>
+                                </div>
+                                <p class="small text-secondary mb-0">Platba na pokladnách i v celém areálu probíhá bezhotovostně (platební kartou, telefonem nebo festivalovým čipem).</p>
+                            </section>
+                        </div>
+
+                        <!-- Alergeny a stravování (Vážně formulované dle 4.3) -->
+                        <div class="col-12" id="sec-alergeny">
+                            <section class="wf-box p-4 border-3" aria-labelledby="heading-alergeny">
+                                <h2 id="heading-alergeny" class="h4 fw-bold border-bottom border-dark pb-2">3. Alergeny a bezpečné stravování v areálu</h2>
+                                <p>
+                                    Ačkoliv je tón festivalu humorný, <strong>bezpečnost strávníků s potravinovými alergiemi, celiakií a intolerancemi bereme naprosto vážně</strong>. Každý stánek v areálu i v našem online katalogu povinně uvádí čísla alergenů dle legislativy EU (Nařízení č. 1169/2011):
+                                </p>
+                                <div class="row g-2 small mb-3">
+                                    <div class="col-md-4"><strong>1 – Obiloviny obsahující lepek</strong> (pšeničné rohlíky, briošky)</div>
+                                    <div class="col-md-4"><strong>3 – Vejce</strong> (majonézy, některé brioškové pečivo)</div>
+                                    <div class="col-md-4"><strong>6 – Sója</strong> (veganské uzeniny, asijské omáčky)</div>
+                                    <div class="col-md-4"><strong>7 – Mléko a laktóza</strong> (sýrové omáčky, máslové rohlíky)</div>
+                                    <div class="col-md-4"><strong>10 – Hořčice</strong> (přítomna ve většině stánků!)</div>
+                                    <div class="col-md-4"><strong>11 – Sezam</strong> (posyp na pečivu, asijské speciály)</div>
+                                </div>
+                                <p class="mb-0 small bg-light p-2 border border-dark">
+                                    <strong>Prevence křížové kontaminace:</strong> Stánky označené ve filtru štítkem „Bez lepku“ používají oddělené grilovací plochy, kleště a certifikované bezlepkové pečivo. V případě těžké alergie na hořčici (alergen 10) vždy informujte obsluhu stánku.
+                                </p>
+                            </section>
+                        </div>
+
+                        <!-- Pravidla soutěží a areálu (Vážně formulované dle 4.3) -->
+                        <div class="col-12" id="sec-pravidla">
+                            <section class="wf-box p-4" aria-labelledby="heading-pravidla">
+                                <h2 id="heading-pravidla" class="h4 fw-bold border-bottom border-dark pb-2">4. Oficiální pravidla soutěží v jedení a bezpečnost v areálu</h2>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h3 class="h6 fw-bold">Pravidla Soutěžní arény (Jedení na čas):</h3>
+                                        <ul class="small mb-0">
+                                            <li>Soutěží v rychlojedení se mohou účastnit pouze osoby starší 18 let po podpisu zdravotního prohlášení.</li>
+                                            <li>Po celou dobu soutěže je přímo u pódia přítomen zdravotnický tým a lékař.</li>
+                                            <li>Povoleno je namáčení pečiva do připravené čisté vody (tzv. metoda Kobayashi).</li>
+                                            <li>Jakékoliv vyzvracení („Technický faul uzeniny“) během časového limitu znamená okamžitou diskvalifikaci z bezpečnostních důvodů.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h3 class="h6 fw-bold">Pravidla návštěvníků areálu:</h3>
+                                        <ul class="small mb-0">
+                                            <li>Zákaz vnášení vlastního skla, pyrotechniky a nebezpečných předmětů.</li>
+                                            <li>Vlastní kostýmy párků, rohlíků a dochucovadel jsou vřele vítány (nesmí však blokovat nouzové východy).</li>
+                                            <li>Psi mají povolen vstup pouze na vodítku a s náhubkem (vzhledem k vysoké koncentraci volně přístupných uzenin).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- FAQ -->
+                        <div class="col-12" id="sec-faq">
+                            <section class="wf-box p-4" aria-labelledby="heading-faq">
+                                <h2 id="heading-faq" class="h4 fw-bold border-bottom border-dark pb-2 mb-3">5. Často kladené otázky (FAQ)</h2>
+                                <div class="accordion border border-dark" id="faqAccordion">
+                                    <div class="accordion-item border-bottom border-dark">
+                                        <h3 class="accordion-header">
+                                            <button class="accordion-button fw-bold text-dark bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                                                Mohu se přihlásit do amatérské soutěže v jedení hot dogů přímo na místě?
+                                            </button>
+                                        </h3>
+                                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body small">
+                                                Ano, registrace do amatérských kol probíhá vždy 60 minut před začátkem u infostánku Soutěžní arény do naplnění kapacity 15 soutěžících.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item border-bottom border-dark">
+                                        <h3 class="accordion-header">
+                                            <button class="accordion-button collapsed fw-bold text-dark bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                                                Najím se na festivalu, pokud vůbec nejím maso nebo mám celiakii?
+                                            </button>
+                                        </h3>
+                                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body small">
+                                                Rozhodně! Více než třetina stánků nabízí 100% veganské a bezlepkové varianty. Použijte náš <a href="#stanky" onclick="navigate('stanky'); return false;" class="text-dark fw-bold">Filtr stánků</a>.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h3 class="accordion-header">
+                                            <button class="accordion-button collapsed fw-bold text-dark bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                                                Funguje uložení „Mého programu“ i bez registrace účtu?
+                                            </button>
+                                        </h3>
+                                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body small">
+                                                Ano, vybraný program se ukládá lokálně přímo ve vašem mobilním nebo počítačovém prohlížeči, takže nepotřebujete žádné heslo ani e-mail.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- Kontakty -->
+                        <div class="col-12" id="sec-kontakty">
+                            <section class="wf-box p-4" aria-labelledby="heading-kontakty">
+                                <h2 id="heading-kontakty" class="h4 fw-bold border-bottom border-dark pb-2 mb-3">6. Kontakty a podpora pro návštěvníky</h2>
+                                <div class="row g-4 small">
+                                    <div class="col-md-4">
+                                        <h3 class="h6 fw-bold">Zákaznická podpora a vstupenky</h3>
+                                        <p class="mb-1"><strong>E-mail:</strong> <a href="mailto:info@glizzyfest.cz" class="text-dark">info@glizzyfest.cz</a></p>
+                                        <p class="mb-1"><strong>Infolinka (Po–Ne 9:00–20:00):</strong> +420 800 123 456</p>
+                                        <p class="mb-0"><strong>Pokladny a akreditace na místě:</strong> Zóna Západ (Hlavní vstup / Entry)</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h3 class="h6 fw-bold">Nonstop linky v době festivalu</h3>
+                                        <p class="mb-1"><strong>Zdravotníci a první pomoc:</strong> +420 777 111 222 (stanoviště u Soutěžní arény)</p>
+                                        <p class="mb-1"><strong>Bezpečnostní služba a ztráty a nálezy:</strong> +420 777 333 444 (info stan v Zóně Západ)</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h3 class="h6 fw-bold">Pořadatel, média a stánkaři</h3>
+                                        <p class="mb-1"><strong>Pořadatel:</strong> Spolek přátel uzeniny a pečiva, z.s.</p>
+                                        <p class="mb-1"><strong>Média:</strong> <a href="mailto:press@glizzyfest.cz" class="text-dark">press@glizzyfest.cz</a></p>
+                                        <p class="mb-2"><strong>Stánkaři:</strong> <a href="mailto:stanky@glizzyfest.cz" class="text-dark">stanky@glizzyfest.cz</a></p>
+                                        <a href="#o-festivalu" onclick="navigate('o-festivalu'); return false;" class="btn btn-sm btn-wf-outline">Více na stránce O festivalu a kontakt →</a>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- P8: VÝSLEDKY VYHLEDÁVÁNÍ (hledani.html?q=…)                       -->
+            <!-- ================================================================= -->
+            <div id="view-hledani" class="wf-view">
+                <section aria-labelledby="search-heading">
+                    <h1 id="search-heading" class="h2 fw-bold mb-3">Výsledky vyhledávání (Účinkující, Program, Stánky, Místa)</h1>
+                    
+                    <div class="wf-box p-3 mb-4 bg-light">
+                        <form onsubmit="handlePageSearch(event)" class="row g-2 align-items-center">
+                            <div class="col-md-9">
+                                <label for="page-search-input" class="visually-hidden">Hledaný výraz</label>
+                                <input type="search" id="page-search-input" class="form-control border-dark" placeholder="Zadejte jméno kapely, soutěžícího, název stánku nebo akce...">
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="btn btn-wf-primary w-100">Vyhledat na webu</button>
+                            </div>
+                        </form>
+                        <div class="mt-2 small">
+                            <span class="text-secondary me-2">Rychlý test Scénáře S3 (Fanoušek kapely v kostýmu párku):</span>
+                            <button type="button" class="btn btn-sm btn-link text-dark p-0 fw-bold" onclick="executeSearch('Hořčiční Kejklíři')">Hledat „Hořčiční Kejklíři“</button> · 
+                            <button type="button" class="btn btn-sm btn-link text-dark p-0 fw-bold" onclick="executeSearch('Párkožrout')">Hledat „Párkožrout“</button> · 
+                            <button type="button" class="btn btn-sm btn-link text-dark p-0 fw-bold" onclick="executeSearch('Vegan')">Hledat „Vegan“</button>
+                        </div>
+                    </div>
+
+                    <div id="search-results-container">
+                        <!-- Dynamicky generováno -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- P9: O FESTIVALU A KONTAKT (o-festivalu.html)                      -->
+            <!-- ================================================================= -->
+            <div id="view-o-festivalu" class="wf-view">
+                <section aria-labelledby="about-heading">
+                    <h1 id="about-heading" class="h2 fw-bold mb-3">O festivalu a kontakt (Pro média, partnery a stánkaře)</h1>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="wf-box p-4 h-100">
+                                <h2 class="h4 fw-bold border-bottom border-dark pb-2">O projektu Glizzy Fest 2027</h2>
+                                <p>
+                                    Glizzy Fest vznikl z jednoduché myšlenky: povýšit nejdemokratičtější pouliční jídlo světa – párek v rohlíku – na třídenní kulturně-gastronomickou událost. Spojujeme špičkový street-food, nadhled hudebních kapel v kostýmech uzenin, adrenalin profesionálních jedlíků a věčné teoretické debaty.
+                                </p>
+                                <ul class="small mb-0">
+                                    <li><strong>Ročník:</strong> 2027 (3 dny, 20.–22. srpna 2027)</li>
+                                    <li><strong>Kapacita areálu:</strong> 8 000 návštěvníků / den</li>
+                                    <li><strong>Rozsah programu:</strong> 4 scény, 60 účinkujících, 60 programových bloků</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="wf-box p-4 h-100">
+                                <h2 class="h4 fw-bold border-bottom border-dark pb-2">Kontakty pro média a stánkaře (Skupina 3.5)</h2>
+                                <address class="mb-3">
+                                    <strong>Pořadatel:</strong> Spolek přátel uzeniny a pečiva, z.s.<br>
+                                    <strong>Sídlo:</strong> Uzenářská 42, 170 00 Praha 7<br>
+                                    <strong>Obecný dotaz:</strong> <a href="mailto:info@glizzyfest.cz" class="text-dark">info@glizzyfest.cz</a><br>
+                                    <strong>Akreditace médií & Press kit:</strong> <a href="mailto:press@glizzyfest.cz" class="text-dark">press@glizzyfest.cz</a><br>
+                                    <strong>Registrace stánkařů (Gastro):</strong> <a href="mailto:stanky@glizzyfest.cz" class="text-dark">stanky@glizzyfest.cz</a>
+                                </address>
+                                <div class="p-3 bg-light border border-dark small">
+                                    <strong>Podmínky pro stánkaře:</strong> Všichni prodejci musí garantovat alespoň 1 položku s plně doloženým seznamem alergenů a používat kompostovatelné nádobí.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- PATIČKA WEBU (Sekce 5.2: Opakuje hlavní odkazy, kvíz, kontakt a O festivalu) -->
+    <footer class="bg-white border-top border-dark border-2 py-4 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h2 class="h5 fw-bold">Glizzy Fest 2027</h2>
+                    <p class="small text-secondary mb-0">
+                        Humorný gastronomicko-zábavní festival zasvěcený hot dogu.<br>
+                        <time datetime="2027-08-20">20.</time> – <time datetime="2027-08-22">22. srpna 2027</time> · Areál Hořčičná louka, Praha.
+                    </p>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h2 class="h6 fw-bold">Hlavní sekce (Sitemapa)</h2>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-1"><a href="#index" onclick="navigate('index'); return false;" class="text-dark">Úvodní stránka</a></li>
+                        <li class="mb-1"><a href="#program" onclick="navigate('program'); return false;" class="text-dark">Program festivalu</a></li>
+                        <li class="mb-1"><a href="#ucinkujici" onclick="navigate('ucinkujici'); return false;" class="text-dark">Účinkující (60)</a></li>
+                        <li class="mb-1"><a href="#mista" onclick="navigate('mista'); return false;" class="text-dark">Místa a scény (4)</a></li>
+                        <li class="mb-1"><a href="#stanky" onclick="navigate('stanky'); return false;" class="text-dark">Stánky a alergeny</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h2 class="h6 fw-bold">Zapojte se & Informace</h2>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-1"><a href="#kviz" onclick="navigate('kviz'); return false;" class="text-dark fw-bold">Hot dog kvíz: Je hot dog sendvič?</a></li>
+                        <li class="mb-1"><a href="#muj-program" onclick="navigate('muj-program'); return false;" class="text-dark">Můj osobní program</a></li>
+                        <li class="mb-1"><a href="#prakticke-informace" onclick="navigate('prakticke-informace'); return false;" class="text-dark">Praktické informace, pravidla a FAQ</a></li>
+                        <li class="mb-1"><a href="#o-festivalu" onclick="navigate('o-festivalu'); return false;" class="text-dark">O festivalu a kontakt (Média / Stánkaři)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-3 pt-3 d-flex flex-wrap justify-content-between small text-secondary">
+                <span>© 2027 Glizzy Fest Praha – Wireframe prototyp dle projektové specifikace.</span>
+                <span>Data odvozena z <code>data.json</code> (3 dny, 4 místa, 60 účinkujících, 60 akcí).</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /**
+         * ============================================================================
+         * 7. DATOVÁ ZÁKLADNA (Konzistentní model data.json dle specifikace)
+         * Obsahuje: festival, 4 místa, 60 účinkujících, 60 programových položek a stánky.
+         * Každá programová položka odkazuje přes ID na právě 1 účinkujícího a 1 místo.
+         * ============================================================================
+         */
+        const DATA_JSON = (function buildDataJson() {
+            const festival = {
+                name: "Glizzy Fest",
+                year: 2027,
+                dates: "20. – 22. srpna 2027",
+                location: "Areál Hořčičná louka, Praha"
+            };
+
+            // 4 povinná místa dle sekce 7
+            const places = [
+                {
+                    id: "m1",
+                    name: "Párková scéna",
+                    zone: "Zóna Sever",
+                    capacity: "3 000 návštěvníků",
+                    type: "Hlavní hudební stage",
+                    description: "Hlavní open-air pódium ve tvaru rozevřené briošky. Vystupují zde výhradně hudební kapely v nadživotních kostýmech párků, klobás a dochucovadel."
+                },
+                {
+                    id: "m2",
+                    name: "Soutěžní aréna",
+                    zone: "Zóna Střed",
+                    capacity: "1 500 diváků (tribuny)",
+                    type: "Sportovní koloseum jedlíků",
+                    description: "Adrenalinová aréna s digitálními časomírami a váhami. Zde probíhají profesionální i amatérské soutěže v pojídání hot dogů na čas a pálivost."
+                },
+                {
+                    id: "m3",
+                    name: "Sendvičový tribunál",
+                    zone: "Zóna Východ (Klidová)",
+                    capacity: "400 míst k sezení",
+                    type: "Debatní stan a soudní síň",
+                    description: "Šapitó upravené jako soudní síň, kde přední gastronomičtí teoretici, právníci a komici vedou vášnivé debaty na téma „Je hot dog sendvič?“."
+                },
+                {
+                    id: "m4",
+                    name: "Ulice stánků",
+                    zone: "Zóna Jih (Gastronomie)",
+                    capacity: "Průchozí bulvár + gastro stage",
+                    type: "Gastronomická zóna a workshopy",
+                    description: "Srdce vůní a chutí. Kromě desítek stánků s hot dogy všech myslitelných stylů zde na malé kuchyňské scéně probíhají workshopy a řízené ochutnávky."
+                }
+            ];
+
+            // Generování přesně 60 unikátních účinkujících (15 kapel, 15 jedlíků, 15 debatérů, 15 kuchařů)
+            const bandNames = [
+                "Hořčiční Kejklíři", "Křupavá Střívka", "Párci v Rohlíku", "Kečupový Masakr", "Vídeňská Filharmonie Uzenin",
+                "Slaninová Kavalérie", "Cibulové Slzy", "Punková Brioška", "Grilovací Rošt", "Paprikový Syndicate",
+                "Křenová Vlna", "Kariwurst Express", "Uzené Duše", "Relish & Roll", "Tofu Párci"
+            ];
+            const eaterNames = [
+                "Takeru „Čelist“ Novák", "Golem z Holešovic", "Blesková Bára", "Profesor Párkožrout", "Bezedný Bedřich",
+                "Hurikán Honza", "Valibuk z Vršovic", "Železný Žaludek", "Párková Kometa", "Maxi-Čelist Marek",
+                "Kráčející Trávicí Trakt", "Laminární Lukáš", "Chilli Terminátor", "Rohlíkový Přízrak", "Briošková Královna"
+            ];
+            const debaterNames = [
+                "JUDr. Otakar Kůrka", "Doc. PhDr. Marie Střídková", "Filozof Pečiva Květoslav", "Advokát Taco Teorie",
+                "Soudce Dijonský", "Ing. Geometr Škrobu", "Puristka Pavlína", "Rétor Rohlík", "Strukturální Rebel",
+                "Děkan Sendvičové Fakulty", "Analytička Alžběta", "Skeptik ze Stánku", "Taxonom Tomáš", "Doktorka Definice", "Ombudsman Uzenin"
+            ];
+            const chefNames = [
+                "Šéfkuchař Zdeněk Uzenář", "Mistr Fermentace Kimchi", "Královna Bezlepkového Těsta", "Alchymista Omáček",
+                "Vegan Mág Vojta", "Řezník ze Staré Školy", "Brioškový Pekař Pierre", "Chilli Šaman Carlos",
+                "Lanýžová Lucie", "Severský Hotdogář Sven", "Uzenářský Dědeček", "Molekulární Hořčičář",
+                "Král Křupavé Cibulky", "Sladký Pekař Radek", "Specialistka na Tofu Klára"
+            ];
+
+            const performers = [];
+            for (let i = 0; i < 15; i++) {
+                performers.push({
+                    id: `u${i + 1}`,
+                    name: bandNames[i],
+                    role: "Kapela v kostýmu párku",
+                    bio: `Energická kapela vystupující výhradně v pěnových kostýmech obřích uzenin a rohlíků. Jejich repertoár kombinuje chytlavé melodie s texty o nočním hladu u stánku.`
+                });
+            }
+            for (let i = 0; i < 15; i++) {
+                performers.push({
+                    id: `u${i + 16}`,
+                    name: eaterNames[i],
+                    role: "Profesionální jedlík",
+                    bio: `Držitel(ka) několika národních rekordů v rychlojedení hot dogů. Trénuje technikou namáčení pečiva a dokáže spořádat tucet párků pod tři minuty.`
+                });
+            }
+            for (let i = 0; i < 15; i++) {
+                performers.push({
+                    id: `u${i + 31}`,
+                    name: debaterNames[i],
+                    role: "Debatér & filozof pečiva",
+                    bio: `Neúnavný řečník Sendvičového tribunálu, který pomocí diagramů a ústavního práva dokazuje pravdu o podstatě párku v rohlíku.`
+                });
+            }
+            for (let i = 0; i < 15; i++) {
+                performers.push({
+                    id: `u${i + 46}`,
+                    name: chefNames[i],
+                    role: "Šéfkuchař & mistr uzenář",
+                    bio: `Gastronomický vizionář, který návštěvníkům na workshopech a ochutnávkách ukazuje, jak připravit dokonalý domácí párek, briošku i fermentované dochucovadlo.`
+                });
+            }
+
+            // Generování přesně 60 programových položek (20 na každý ze 3 dnů = 5 časových slotů × 4 scény)
+            // Tím jsou zajištěny přirozené souběžné akce pro testování filtrů (F1) i kolizí v Mém programu (F5).
+            const days = ["Pátek 20. 8.", "Sobota 21. 8.", "Neděle 22. 8."];
+            const slots = [
+                { start: "13:00", end: "14:00" },
+                { start: "14:30", end: "15:30" },
+                { start: "16:30", end: "17:30" },
+                { start: "18:30", end: "19:30" },
+                { start: "20:30", end: "21:45" }
+            ];
+
+            const program = [];
+            let progCounter = 1;
+
+            days.forEach((day, dIdx) => {
+                slots.forEach((slot, sIdx) => {
+                    const performerOffset = dIdx * 5 + sIdx; // 0..14
+
+                    // 1. Párková scéna -> koncert
+                    const band = performers[performerOffset];
+                    program.push({
+                        id: `p${progCounter++}`,
+                        title: `Koncert v kostýmech: ${band.name}`,
+                        day: day,
+                        start: slot.start,
+                        end: slot.end,
+                        type: "koncert",
+                        placeId: "m1",
+                        performerId: band.id,
+                        description: `Živé vystoupení kapely ${band.name} v plné párkové zbroji na hlavní Párkové scéně. Chybět nebude křest nového alba hořčicí.`
+                    });
+
+                    // 2. Soutěžní aréna -> soutěž
+                    const eater = performers[15 + performerOffset];
+                    program.push({
+                        id: `p${progCounter++}`,
+                        title: `Duel jedlíků: ${eater.name} v akci (10 minut na maximum)`,
+                        day: day,
+                        start: slot.start,
+                        end: slot.end,
+                        type: "soutěž",
+                        placeId: "m2",
+                        performerId: eater.id,
+                        description: `Profesionální soutěž v pojídání klasických hot dogů na čas. Dokáže ${eater.name} překonat hranici 45 hot dogů za 10 minut pod dohledem rozhodčích?`
+                    });
+
+                    // 3. Sendvičový tribunál -> debata
+                    const debater = performers[30 + performerOffset];
+                    program.push({
+                        id: `p${progCounter++}`,
+                        title: `Tribunál: Je hot dog sendvič? Řeční ${debater.name}`,
+                        day: day,
+                        start: slot.start,
+                        end: slot.end,
+                        type: "debata",
+                        placeId: "m3",
+                        performerId: debater.id,
+                        description: `Interaktivní debata s hlasováním publika. ${debater.name} předkládá argumenty o geometrii pečiva a historii pojídání uzenin.`
+                    });
+
+                    // 4. Ulice stánků -> střídavě workshop a ochutnávka
+                    const chef = performers[45 + performerOffset];
+                    const isWorkshop = (sIdx % 2 === 0);
+                    program.push({
+                        id: `p${progCounter++}`,
+                        title: isWorkshop ? `Workshop: Domácí hot dog podle ${chef.name}` : `Řízená ochutnávka: Speciály šéfkuchaře (${chef.name})`,
+                        day: day,
+                        start: slot.start,
+                        end: slot.end,
+                        type: isWorkshop ? "workshop" : "ochutnávka",
+                        placeId: "m4",
+                        performerId: chef.id,
+                        description: isWorkshop
+                            ? `Praktický workshop tvorby vlastního hot dogu, míchání domácí hořčice a správného opékání rohlíku.`
+                            : `Komentovaná degustace 4 netradičních úprav párků včetně rostlinných a bezlepkových variant.`
+                    });
+                });
+            });
+
+            // Stánky (P6) - odkazují přes placeId na místo v areálu a obsahují detaily pro Scénář S2
+            const stalls = [
+                {
+                    id: "s1",
+                    name: "Zelený Plamen (Vegan & Gluten-Free Chilli Dogs)",
+                    placeId: "m4",
+                    hotdogType: "Rostlinný speciál",
+                    spiciness: "Pálivé",
+                    spicinessLevel: "3/3 (Habanero & Jalapeño)",
+                    price: 145,
+                    vegan: true,
+                    vegetarian: true,
+                    glutenFree: true,
+                    allergens: ["6 (Sója)", "10 (Hořčice)", "11 (Sezam)"],
+                    menu: [
+                        { item: "Ohnivý Habanero Bezlepkáč (100% vegan párek z hrachu, certifikovaná bezlepková brioška, salsa)", price: "145 Kč" },
+                        { item: "Uzený Chipotle Dog (vegan klobáska, kukuřičný bezlepkový rohlík, nakládané jalapeño)", price: "135 Kč" }
+                    ],
+                    description: "Specializovaný stánek pro náročné strávníky: kompletně rostlinná (vegan) a 100% bezlepková kuchyně s odděleným grilem, zaměřená na milovníky pálivých chilli omáček."
+                },
+                {
+                    id: "s2",
+                    name: "Staropražský Vídeňák z Udírny",
+                    placeId: "m4",
+                    hotdogType: "Klasický",
+                    spiciness: "Nepálivé",
+                    spicinessLevel: "0/3 (Nepálivé)",
+                    price: 95,
+                    vegan: false,
+                    vegetarian: false,
+                    glutenFree: false,
+                    allergens: ["1 (Lepek – pšenice)", "10 (Hořčice)"],
+                    menu: [
+                        { item: "Tradiční vídeňský párek v křupavém rohlíku (plnotučná hořčice nebo kečup)", price: "95 Kč" },
+                        { item: "Dvojitý debrecínský párek s křenem", price: "110 Kč" }
+                    ],
+                    description: "Poctivá česká a rakouská klasika. Párky s 92 % masa ve skopovém střívku, které při nakousnutí hlasitě křupnou."
+                },
+                {
+                    id: "s3",
+                    name: "Kimchi & Lanýž Fusion Lab",
+                    placeId: "m1",
+                    hotdogType: "Gourmet & Fusion",
+                    spiciness: "Jemně pikantní",
+                    spicinessLevel: "1/3 (Fermentované kimchi)",
+                    price: 185,
+                    vegan: false,
+                    vegetarian: true,
+                    glutenFree: false,
+                    allergens: ["1 (Lepek)", "3 (Vejce)", "6 (Sója)", "7 (Mléko)", "11 (Sezam)"],
+                    menu: [
+                        { item: "Seoul Glizzy (hovězí nebo vegetariánský párek, domácí kimchi, koriandr, sezamová mayo)", price: "185 Kč" },
+                        { item: "Lanýžový Aristokrat (máslová brioška, sýr Gruyère, lanýžová majonéza)", price: "195 Kč" }
+                    ],
+                    description: "Gourmet stánek hned u Párkové scény spojující francouzské máslové briošky s asijskou fermentací. Všechny položky lze připravit i ve vegetariánské verzi."
+                },
+                {
+                    id: "s4",
+                    name: "Bezlepkové Nebe u Arény",
+                    placeId: "m2",
+                    hotdogType: "Klasický",
+                    spiciness: "Nepálivé",
+                    spicinessLevel: "0/3 (Nepálivé)",
+                    price: 130,
+                    vegan: false,
+                    vegetarian: true,
+                    glutenFree: true,
+                    allergens: ["3 (Vejce)", "7 (Mléko)", "10 (Hořčice)"],
+                    menu: [
+                        { item: "Bezlepkový Klasik (krůtí párek bez lepku, domácí rýžovo-pohanková bulka)", price: "130 Kč" },
+                        { item: "Sýrový Veggie Bezlepkáč (grilovaný halloumi váleček v bezlepkovém rohlíku)", price: "140 Kč" }
+                    ],
+                    description: "Certifikovaný bezlepkový stánek u Soutěžní arény. Vhodné pro celiaky – v celém stánku se nenachází žádné pšeničné pečivo."
+                },
+                {
+                    id: "s5",
+                    name: "Pekelná Hořčice (Extreme Chili Station)",
+                    placeId: "m2",
+                    hotdogType: "Gourmet & Fusion",
+                    spiciness: "Pálivé",
+                    spicinessLevel: "3/3 (Carolina Reaper & Trinidad Moruga)",
+                    price: 160,
+                    vegan: true,
+                    vegetarian: true,
+                    glutenFree: false,
+                    allergens: ["1 (Lepek)", "6 (Sója)", "10 (Hořčice)"],
+                    menu: [
+                        { item: "Reaperova Pomsta (uzený seitanový párek, pšeničná bagetka, hořčice s Carolina Reaper)", price: "160 Kč" }
+                    ],
+                    description: "Stánek pro milovníky extrémního pálivého jídla. Nabízí veganské seitanové klobásy s nejpálivějšími papričkami světa."
+                },
+                {
+                    id: "s6",
+                    name: "Sladký Rohlík (Dezerty v kostýmu hot dogu)",
+                    placeId: "m3",
+                    hotdogType: "Sladký dezertní",
+                    spiciness: "Nepálivé",
+                    spicinessLevel: "0/3 (Sladké)",
+                    price: 105,
+                    vegan: true,
+                    vegetarian: true,
+                    glutenFree: true,
+                    allergens: ["6 (Sója)"],
+                    menu: [
+                        { item: "Banán v bezlepkovém piškotovém rohlíku (malinový „kečup“ a mangová „hořčice“)", price: "105 Kč" }
+                    ],
+                    description: "Vtipná tečka po debatě u Sendvičového tribunálu. Vypadá jako párek s hořčicí a kečupem, ale je to 100% ovocný, veganský a bezlepkový dezert."
+                }
+            ];
+
+            return { festival, places, performers, program, stalls };
+        })();
+
+        // Stav „Mého programu“ uložený v prohlížeči (in-memory s možností zotavení relace)
+        let myProgramIds = ["p21", "p22"]; // Výchozí 2 položky v sobotu pro okamžitou ukázku
+
+        // Mapování pohledů na soubory sitemapy a titulky stránky (Nefunkční požadavky 4.3)
+        const SITEMAP_META = {
+            "index": { file: "index.html", title: "Glizzy Fest 2027 – Úvodní stránka (20.–22. srpna, Praha)", breadcrumb: null },
+            "program": { file: "program.html", title: "Program festivalu | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Program", view: null }] },
+            "program-detail": { file: "program-detail.html?id=", title: "Detail programu | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Program", view: "program" }] },
+            "ucinkujici": { file: "ucinkujici.html", title: "Účinkující (Kapely, jedlíci, debatéři) | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Účinkující", view: null }] },
+            "ucinkujici-detail": { file: "ucinkujici-detail.html?id=", title: "Detail účinkujícího | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Účinkující", view: "ucinkujici" }] },
+            "mista": { file: "mista.html", title: "Místa a scény v areálu | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Místa a scény", view: null }] },
+            "misto-detail": { file: "misto-detail.html?id=", title: "Detail místa | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Místa a scény", view: "mista" }] },
+            "stanky": { file: "stanky.html", title: "Hot dog stánky a alergeny | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Stánky", view: null }] },
+            "stanek-detail": { file: "stanek-detail.html?id=", title: "Detail stánku | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Stánky", view: "stanky" }] },
+            "kviz": { file: "kviz.html", title: "Kvíz: Je hot dog sendvič? | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Hot dog kvíz", view: null }] },
+            "muj-program": { file: "muj-program.html", title: "Můj osobní program | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Můj program", view: null }] },
+            "prakticke-informace": { file: "prakticke-informace.html", title: "Praktické informace, pravidla a alergeny | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Praktické informace", view: null }] },
+            "hledani": { file: "hledani.html?q=", title: "Výsledky vyhledávání | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "Výsledky vyhledávání", view: null }] },
+            "o-festivalu": { file: "o-festivalu.html", title: "O festivalu a kontakt | Glizzy Fest 2027", breadcrumb: [{ label: "Úvod", view: "index" }, { label: "O festivalu a kontakt", view: null }] }
+        };
+
+        // Pomocné vyhledávací funkce v data.json
+        function getPlaceById(id) { return DATA_JSON.places.find(p => p.id === id); }
+        function getPerformerById(id) { return DATA_JSON.performers.find(u => u.id === id); }
+        function getProgramById(id) { return DATA_JSON.program.find(p => p.id === id); }
+        function getStallById(id) { return DATA_JSON.stalls.find(s => s.id === id); }
+
+        // Přepínání stránek sitemapy
+        function navigate(viewId, anchorId = null, paramSuffix = "", customBreadcrumbTitle = null) {
+            document.querySelectorAll(".wf-view").forEach(el => el.classList.remove("active"));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.add("active");
+
+            // Aktualizace aktivní položky v navigaci
+            document.querySelectorAll("[data-nav]").forEach(link => {
+                if (link.getAttribute("data-nav") === viewId || viewId.startsWith(link.getAttribute("data-nav"))) {
+                    link.classList.add("active-wf");
+                } else {
+                    link.classList.remove("active-wf");
+                }
+            });
+
+            // Aktualizace indikátoru souboru sitemapy a <title>
+            const meta = SITEMAP_META[viewId] || SITEMAP_META["index"];
+            const urlIndicator = document.getElementById("current-url-indicator");
+            if (urlIndicator) urlIndicator.textContent = meta.file + paramSuffix;
+            document.title = customBreadcrumbTitle ? `${customBreadcrumbTitle} | Glizzy Fest 2027` : meta.title;
+
+            // Drobečková navigace (Sekce 5.2)
+            const bcContainer = document.getElementById("breadcrumb-container");
+            const bcList = document.getElementById("breadcrumb-list");
+            if (meta.breadcrumb) {
+                bcContainer.classList.remove("d-none");
+                let html = "";
+                meta.breadcrumb.forEach((item, idx) => {
+                    const isLast = (idx === meta.breadcrumb.length - 1) && !customBreadcrumbTitle;
+                    if (isLast || !item.view) {
+                        html += `<li class="breadcrumb-item active fw-bold text-dark" aria-current="page">${item.label}</li>`;
+                    } else {
+                        html += `<li class="breadcrumb-item"><a href="#${item.view}" class="text-dark" onclick="navigate('${item.view}'); return false;">${item.label}</a></li>`;
+                    }
+                });
+                if (customBreadcrumbTitle) {
+                    html += `<li class="breadcrumb-item active fw-bold text-dark" aria-current="page">${customBreadcrumbTitle}</li>`;
+                }
+                bcList.innerHTML = html;
+            } else {
+                bcContainer.classList.add("d-none");
+            }
+
+            // Vykreslení obsahu podle cílové sekce
+            if (viewId === "program") renderProgramList();
+            if (viewId === "ucinkujici") renderPerformersList();
+            if (viewId === "mista") renderPlacesList();
+            if (viewId === "stanky") renderStallsList();
+            if (viewId === "muj-program") renderMyProgram();
+
+            // Zavření mobilního menu při přechodu
+            const navCollapse = document.getElementById("mainNavbar");
+            if (navCollapse && navCollapse.classList.contains("show")) {
+                bootstrap.Collapse.getInstance(navCollapse)?.hide();
+            }
+
+            if (anchorId) {
+                setTimeout(() => {
+                    document.getElementById(anchorId)?.scrollIntoView({ behavior: "smooth" });
+                }, 50);
+            } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        // F6: Pohled „Dnes / Právě probíhá“ na úvodní stránce
+        function renderNowPlaying() {
+            const val = document.getElementById("sim-day-select").value;
+            const [simDay, simTime] = val.split("|");
+            const dayEvents = DATA_JSON.program.filter(p => p.day === simDay).slice(0, 4);
+
+            const container = document.getElementById("now-playing-container");
+            container.innerHTML = dayEvents.map((ev, index) => {
+                const place = getPlaceById(ev.placeId);
+                const perf = getPerformerById(ev.performerId);
+                const isSaved = myProgramIds.includes(ev.id);
+                const statusBadge = index < 2
+                    ? `<div class="small fw-bold text-success text-uppercase">Právě probíhá (${ev.start}–${ev.end})</div>`
+                    : `<div class="small fw-bold text-secondary text-uppercase">Následuje (${ev.start}–${ev.end})</div>`;
+
+                return `
+                <div class="col-md-6 col-lg-3">
+                    <article class="p-3 border border-2 border-dark h-100 d-flex flex-column justify-content-between bg-light">
+                        <div>
+                            <div class="mb-1">${statusBadge}</div>
+                            <span class="small fw-bold text-uppercase d-block text-secondary">${place.name} · ${ev.type}</span>
+                            <h3 class="h6 fw-bold mt-1 mb-2">
+                                <a href="#program-detail" onclick="openProgramDetail('${ev.id}'); return false;" class="text-dark">${ev.title}</a>
+                            </h3>
+                            <p class="small mb-2">Účinkující: <a href="#ucinkujici-detail" onclick="openPerformerDetail('${perf.id}'); return false;" class="text-dark fw-semibold">${perf.name}</a></p>
+                        </div>
+                        <div class="d-flex gap-2 mt-2">
+                            <button type="button" class="btn btn-sm ${isSaved ? 'btn-wf-primary' : 'btn-wf-outline'} w-100" onclick="toggleMyProgram('${ev.id}')">
+                                ${isSaved ? '✓ V Mém programu' : '+ Do Mého programu'}
+                            </button>
+                        </div>
+                    </article>
+                </div>`;
+            }).join("");
+        }
+
+        // Ukázka účinkujících na úvodní stránce
+        function renderFeaturedPerformers() {
+            const sample = [DATA_JSON.performers[0], DATA_JSON.performers[15], DATA_JSON.performers[30], DATA_JSON.performers[45]];
+            const grid = document.getElementById("featured-performers-grid");
+            grid.innerHTML = sample.map(u => `
+                <div class="col-sm-6 col-lg-3">
+                    <article class="p-3 border border-2 border-dark h-100 d-flex flex-column justify-content-between bg-light">
+                        <div>
+                            <div class="small fw-bold text-secondary text-uppercase mb-1">${u.role}</div>
+                            <h3 class="h6 fw-bold mb-2">
+                                <a href="#ucinkujici-detail" onclick="openPerformerDetail('${u.id}'); return false;" class="text-dark">${u.name}</a>
+                            </h3>
+                            <p class="small text-secondary mb-3">${u.bio}</p>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-wf-outline w-100" onclick="openPerformerDetail('${u.id}')">
+                            Detail a časy vystoupení
+                        </button>
+                    </article>
+                </div>
+            `).join("");
+        }
+
+        // P2 + F1: Vykreslení a filtrování programu
+        function renderProgramList() {
+            const dayFilter = document.getElementById("filter-prog-day").value;
+            const placeFilter = document.getElementById("filter-prog-place").value;
+            const checkedTypes = Array.from(document.querySelectorAll("#filter-prog-types input:checked")).map(cb => cb.value);
+
+            const filtered = DATA_JSON.program.filter(item => {
+                if (dayFilter !== "all" && item.day !== dayFilter) return false;
+                if (placeFilter !== "all" && item.placeId !== placeFilter) return false;
+                if (checkedTypes.length > 0 && !checkedTypes.includes(item.type)) return false;
+                return true;
+            });
+
+            const container = document.getElementById("program-list-container");
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-12"><div class="wf-box p-4 text-center">Žádná programová položka neodpovídá zvoleným filtrům. Zkuste upravit výběr.</div></div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(ev => {
+                const place = getPlaceById(ev.placeId);
+                const perf = getPerformerById(ev.performerId);
+                const isSaved = myProgramIds.includes(ev.id);
+
+                return `
+                <div class="col-md-6 col-lg-4">
+                    <article class="wf-box p-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2 small fw-bold border-bottom border-secondary pb-1">
+                                <span>${ev.day} · <time>${ev.start}–${ev.end}</time></span>
+                                <span class="text-uppercase text-secondary">${ev.type}</span>
+                            </div>
+                            <h2 class="h6 fw-bold mb-2">
+                                <a href="#program-detail" onclick="openProgramDetail('${ev.id}'); return false;" class="text-dark">${ev.title}</a>
+                            </h2>
+                            <p class="small mb-1">
+                                <strong>Místo:</strong> <a href="#misto-detail" onclick="openPlaceDetail('${place.id}'); return false;" class="text-dark">${place.name}</a>
+                            </p>
+                            <p class="small mb-2">
+                                <strong>Účinkující:</strong> <a href="#ucinkujici-detail" onclick="openPerformerDetail('${perf.id}'); return false;" class="text-dark">${perf.name}</a>
+                            </p>
+                            <p class="small text-secondary mb-3">${ev.description}</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-wf-outline" onclick="openProgramDetail('${ev.id}')">Detail</button>
+                            <button type="button" class="btn btn-sm ${isSaved ? 'btn-wf-primary' : 'btn-wf-outline'} flex-grow-1" onclick="toggleMyProgram('${ev.id}')">
+                                ${isSaved ? '✓ V Mém programu (Odebrat)' : '+ Přidat do Mého programu'}
+                            </button>
+                        </div>
+                    </article>
+                </div>`;
+            }).join("");
+        }
+
+        function handleProgramFilterSubmit(e) {
+            e.preventDefault();
+            renderProgramList();
+        }
+
+        function resetProgramFilters() {
+            document.getElementById("filter-prog-day").value = "all";
+            document.getElementById("filter-prog-place").value = "all";
+            document.querySelectorAll("#filter-prog-types input").forEach(cb => cb.checked = false);
+            renderProgramList();
+        }
+
+        // Detail programové položky (Sekce 5.3: odkazuje na účinkujícího, místo a tlačítko Přidat do mého programu)
+        function openProgramDetail(progId) {
+            const ev = getProgramById(progId);
+            if (!ev) return;
+            const place = getPlaceById(ev.placeId);
+            const perf = getPerformerById(ev.performerId);
+            const isSaved = myProgramIds.includes(ev.id);
+
+            const box = document.getElementById("program-detail-content");
+            box.innerHTML = `
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3 border-bottom border-dark pb-3">
+                    <div>
+                        <div class="small fw-bold text-secondary text-uppercase mb-1">
+                            ${ev.day} · <time>${ev.start} – ${ev.end}</time> · ${ev.type}
+                        </div>
+                        <h1 class="h3 fw-bold mb-0">${ev.title}</h1>
+                    </div>
+                    <button type="button" class="btn ${isSaved ? 'btn-wf-primary' : 'btn-wf-outline'}" onclick="toggleMyProgram('${ev.id}'); openProgramDetail('${ev.id}');">
+                        <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i>
+                        ${isSaved ? '✓ Uloženo v Mém programu (Odebrat)' : 'Přidat do Mého programu'}
+                    </button>
+                </div>
+                <p class="lead">${ev.description}</p>
+                <div class="row g-3 mt-2">
+                    <div class="col-md-6">
+                        <div class="p-3 border border-dark bg-light h-100">
+                            <h2 class="h6 fw-bold text-uppercase text-secondary">Vystupující účinkující</h2>
+                            <p class="fw-bold mb-1">${perf.name} <span class="fw-normal text-secondary small">(${perf.role})</span></p>
+                            <p class="small mb-2">${perf.bio}</p>
+                            <button type="button" class="btn btn-sm btn-wf-outline" onclick="openPerformerDetail('${perf.id}')">
+                                Přejít na detail účinkujícího →
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 border border-dark bg-light h-100">
+                            <h2 class="h6 fw-bold text-uppercase text-secondary">Místo konání v areálu</h2>
+                            <p class="fw-bold mb-1">${place.name} (${place.zone})</p>
+                            <p class="small mb-2">${place.description}</p>
+                            <div class="wf-img-placeholder mb-3" style="min-height: 150px;">
+                                <div>
+                                    <i class="bi bi-geo-alt fs-3 d-block mb-1" aria-hidden="true"></i>
+                                    [MAPA MÍSTA – OPENSTREETMAP / STREET VIEW]<br>
+                                    Poloha: ${place.name} (${place.zone})
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-wf-outline" onclick="openPlaceDetail('${place.id}')">
+                                Přejít na detail místa a mapu →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            navigate("program-detail", null, ev.id, ev.title);
+        }
+
+        // P3: Seznam účinkujících (60)
+        function renderPerformersList() {
+            const q = (document.getElementById("filter-perf-search").value || "").trim().toLowerCase();
+            const role = document.getElementById("filter-perf-role").value;
+
+            const filtered = DATA_JSON.performers.filter(u => {
+                if (role !== "all" && u.role !== role) return false;
+                if (q && !u.name.toLowerCase().includes(q) && !u.bio.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const container = document.getElementById("performers-list-container");
+            container.innerHTML = filtered.map(u => {
+                const events = DATA_JSON.program.filter(p => p.performerId === u.id);
+                const firstEv = events[0];
+                const place = firstEv ? getPlaceById(firstEv.placeId) : null;
+
+                return `
+                <div class="col-md-6 col-lg-4">
+                    <article class="wf-box p-3 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="small fw-bold text-secondary text-uppercase mb-1">${u.role}</div>
+                            <h2 class="h5 fw-bold mb-2">
+                                <a href="#ucinkujici-detail" onclick="openPerformerDetail('${u.id}'); return false;" class="text-dark">${u.name}</a>
+                            </h2>
+                            <p class="small text-secondary mb-2">${u.bio}</p>
+                            ${firstEv ? `<p class="small mb-2 bg-light p-2 border border-secondary"><strong>Vystoupení:</strong> ${firstEv.day} (${firstEv.start}–${firstEv.end}) · ${place.name}</p>` : ''}
+                        </div>
+                        <button type="button" class="btn btn-sm btn-wf-outline w-100" onclick="openPerformerDetail('${u.id}')">
+                            Detail účinkujícího a program
+                        </button>
+                    </article>
+                </div>`;
+            }).join("");
+        }
+
+        function handlePerformersFilterSubmit(e) {
+            e.preventDefault();
+            renderPerformersList();
+        }
+
+        function resetPerformersFilter() {
+            document.getElementById("filter-perf-search").value = "";
+            document.getElementById("filter-perf-role").value = "all";
+            renderPerformersList();
+        }
+
+        // P4: Detail účinkujícího (Sekce 5.3: Detail účinkujícího -> jeho programové položky -> místo)
+        function openPerformerDetail(perfId) {
+            const u = getPerformerById(perfId);
+            if (!u) return;
+            const events = DATA_JSON.program.filter(p => p.performerId === u.id);
+
+            const box = document.getElementById("performer-detail-content");
+            box.innerHTML = `
+                <div class="row g-4 align-items-center mb-4 border-bottom border-dark pb-3">
+                    <div class="col-md-8">
+                        <div class="small fw-bold text-secondary text-uppercase mb-1">${u.role}</div>
+                        <h1 class="h2 fw-bold mb-2">${u.name}</h1>
+                        <p class="lead mb-0">${u.bio}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="wf-img-placeholder" style="min-height: 140px;">
+                            [FOTO ÚČINKUJÍCÍHO]<br>${u.name}
+                        </div>
+                    </div>
+                </div>
+                <h2 class="h5 fw-bold mb-3">Termíny vystoupení a soutěží na Glizzy Festu 2027:</h2>
+                <div class="row g-3">
+                    ${events.map(ev => {
+                        const place = getPlaceById(ev.placeId);
+                        const isSaved = myProgramIds.includes(ev.id);
+                        return `
+                        <div class="col-md-6">
+                            <div class="p-3 border border-2 border-dark bg-light">
+                                <div class="d-flex justify-content-between mb-1 small fw-bold">
+                                    <span>${ev.day} | <time>${ev.start}–${ev.end}</time></span>
+                                    <span class="text-uppercase text-secondary">${ev.type}</span>
+                                </div>
+                                <h3 class="h6 fw-bold mb-1">
+                                    <a href="#program-detail" onclick="openProgramDetail('${ev.id}'); return false;" class="text-dark">${ev.title}</a>
+                                </h3>
+                                <p class="small mb-2">Místo konání: <a href="#misto-detail" onclick="openPlaceDetail('${place.id}'); return false;" class="text-dark fw-bold">${place.name}</a> (${place.zone})</p>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-sm btn-wf-outline" onclick="openProgramDetail('${ev.id}')">Detail akce</button>
+                                    <button type="button" class="btn btn-sm ${isSaved ? 'btn-wf-primary' : 'btn-wf-outline'}" onclick="toggleMyProgram('${ev.id}'); openPerformerDetail('${u.id}');">
+                                        ${isSaved ? '✓ V Mém programu' : '+ Přidat do Mého programu'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join("")}
+                </div>
+            `;
+            navigate("ucinkujici-detail", null, u.id, u.name);
+        }
+
+        // P5: Místa a scény + Detail místa
+        function renderPlacesList() {
+            const container = document.getElementById("places-list-container");
+            container.innerHTML = DATA_JSON.places.map(m => {
+                const countProg = DATA_JSON.program.filter(p => p.placeId === m.id).length;
+                const countStalls = DATA_JSON.stalls.filter(s => s.placeId === m.id).length;
+                return `
+                <div class="col-md-6">
+                    <article class="wf-box p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2 small fw-bold text-secondary">
+                                <span class="text-uppercase">${m.zone}</span>
+                                <span>${m.capacity}</span>
+                            </div>
+                            <h2 class="h4 fw-bold mb-2">
+                                <a href="#misto-detail" onclick="openPlaceDetail('${m.id}'); return false;" class="text-dark">${m.name}</a>
+                            </h2>
+                            <p class="text-secondary mb-3">${m.description}</p>
+                            <p class="small mb-3">
+                                <strong>Programových bloků:</strong> ${countProg} · <strong>Stánků v bezprostřední blízkosti:</strong> ${countStalls}
+                            </p>
+                        </div>
+                        <button type="button" class="btn btn-wf-outline w-100" onclick="openPlaceDetail('${m.id}')">
+                            Otevřít detail místa, program a stánky →
+                        </button>
+                    </article>
+                </div>`;
+            }).join("");
+        }
+
+        function openPlaceDetail(placeId) {
+            const m = getPlaceById(placeId);
+            if (!m) return;
+            const placeEvents = DATA_JSON.program.filter(p => p.placeId === m.id);
+            const nearbyStalls = DATA_JSON.stalls.filter(s => s.placeId === m.id);
+
+            const box = document.getElementById("place-detail-content");
+            box.innerHTML = `
+                <div class="row g-4 align-items-center border-bottom border-dark pb-4 mb-4">
+                    <div class="col-lg-7">
+                        <div class="small fw-bold text-secondary text-uppercase mb-1">${m.zone} · ${m.type} · ${m.capacity}</div>
+                        <h1 class="h2 fw-bold mb-2">${m.name}</h1>
+                        <p class="lead mb-0">${m.description}</p>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="wf-img-placeholder" style="min-height: 200px;">
+                            <div>
+                                <i class="bi bi-geo-alt fs-2 d-block mb-1" aria-hidden="true"></i>
+                                [MAPA MÍSTA – OPENSTREETMAP / STREET VIEW]<br>
+                                ${m.name} (${m.zone})
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="h5 fw-bold mb-3">Stánky s občerstvením u tohoto místa (${nearbyStalls.length}):</h2>
+                <div class="row g-3 mb-4">
+                    ${nearbyStalls.map(s => `
+                        <div class="col-md-6">
+                            <div class="p-3 border border-dark bg-light d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h3 class="h6 fw-bold mb-1"><a href="#stanek-detail" onclick="openStallDetail('${s.id}'); return false;" class="text-dark">${s.name}</a></h3>
+                                    <span class="small text-secondary">${s.hotdogType} · ${s.spiciness} · do ${s.price} Kč</span>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-wf-outline" onclick="openStallDetail('${s.id}')">Detail stánku</button>
+                            </div>
+                        </div>
+                    `).join("")}
+                </div>
+
+                <h2 class="h5 fw-bold mb-3">Kompletní program na místě ${m.name} (${placeEvents.length} akcí):</h2>
+                <div class="row g-2">
+                    ${placeEvents.map(ev => {
+                        const perf = getPerformerById(ev.performerId);
+                        const isSaved = myProgramIds.includes(ev.id);
+                        return `
+                        <div class="col-md-6">
+                            <div class="p-2 border border-dark d-flex justify-content-between align-items-center gap-2">
+                                <div>
+                                    <div class="small fw-bold text-secondary">${ev.day} ${ev.start}–${ev.end}</div>
+                                    <a href="#program-detail" onclick="openProgramDetail('${ev.id}'); return false;" class="fw-bold text-dark d-block">${ev.title}</a>
+                                    <span class="small text-secondary">Účinkující: ${perf.name}</span>
+                                </div>
+                                <button type="button" class="btn btn-sm ${isSaved ? 'btn-wf-primary' : 'btn-wf-outline'} text-nowrap" onclick="toggleMyProgram('${ev.id}'); openPlaceDetail('${m.id}');">
+                                    ${isSaved ? '✓ Uloženo' : '+ Uložit'}
+                                </button>
+                            </div>
+                        </div>`;
+                    }).join("")}
+                </div>
+            `;
+            navigate("misto-detail", null, m.id, m.name);
+        }
+
+        // P6 + F4: Seznam a filtry stánků (Scénář S2)
+        function renderStallsList() {
+            const typeVal = document.getElementById("filter-stall-type").value;
+            const spiceVal = document.getElementById("filter-stall-spice").value;
+            const maxPrice = parseInt(document.getElementById("filter-stall-price").value, 10);
+            const reqVegan = document.getElementById("diet-vegan").checked;
+            const reqVeg = document.getElementById("diet-vegetarian").checked;
+            const reqGf = document.getElementById("diet-gf").checked;
+
+            const filtered = DATA_JSON.stalls.filter(s => {
+                if (typeVal !== "all" && s.hotdogType !== typeVal) return false;
+                if (spiceVal !== "all" && s.spiciness !== spiceVal) return false;
+                if (s.price > maxPrice) return false;
+                if (reqVegan && !s.vegan) return false;
+                if (reqVeg && !s.vegetarian) return false;
+                if (reqGf && !s.glutenFree) return false;
+                return true;
+            });
+
+            const container = document.getElementById("stalls-list-container");
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-12"><div class="wf-box p-4 text-center">Žádný stánek nesplňuje všechna zadaná kritéria. Zkuste upravit filtry.</div></div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(s => {
+                const place = getPlaceById(s.placeId);
+                const dietTags = [
+                    s.vegan ? "Vegan" : null,
+                    s.vegetarian ? "Vegetarián" : null,
+                    s.glutenFree ? "Bez lepku" : null
+                ].filter(Boolean).join(", ");
+
+                return `
+                <div class="col-md-6">
+                    <article class="wf-box p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="small fw-bold text-secondary mb-2 border-bottom border-secondary pb-1">
+                                ${s.hotdogType} · Pálivost: ${s.spiciness} · Cena: do ${s.price} Kč${dietTags ? ` · ${dietTags}` : ''}
+                            </div>
+                            <h2 class="h5 fw-bold mb-2">
+                                <a href="#stanek-detail" onclick="openStallDetail('${s.id}'); return false;" class="text-dark">${s.name}</a>
+                            </h2>
+                            <p class="small text-secondary mb-2">${s.description}</p>
+                            <p class="small mb-1"><strong>Umístění v areálu:</strong> <a href="#misto-detail" onclick="openPlaceDetail('${place.id}'); return false;" class="text-dark">${place.name} (${place.zone})</a></p>
+                            <p class="small mb-3"><strong>Obsažené alergeny:</strong> ${s.allergens.join(", ")}</p>
+                        </div>
+                        <button type="button" class="btn btn-wf-primary w-100" onclick="openStallDetail('${s.id}')">
+                            Zobrazit kompletní nabídku, alergeny a polohu →
+                        </button>
+                    </article>
+                </div>`;
+            }).join("");
+        }
+
+        function handleStallsFilterSubmit(e) {
+            e.preventDefault();
+            renderStallsList();
+        }
+
+        function resetStallsFilter() {
+            document.getElementById("filter-stall-type").value = "all";
+            document.getElementById("filter-stall-spice").value = "all";
+            document.getElementById("filter-stall-price").value = "999";
+            document.getElementById("diet-vegan").checked = false;
+            document.getElementById("diet-vegetarian").checked = false;
+            document.getElementById("diet-gf").checked = false;
+            renderStallsList();
+        }
+
+        function quickFilterStalls(mode) {
+            navigate("stanky");
+            resetStallsFilter();
+            if (mode === "vegan") document.getElementById("diet-vegan").checked = true;
+            if (mode === "glutenFree") document.getElementById("diet-gf").checked = true;
+            if (mode === "spicy") document.getElementById("filter-stall-spice").value = "Pálivé";
+            renderStallsList();
+        }
+
+        // Detail stánku (stanek-detail.html?id=…)
+        function openStallDetail(stallId) {
+            const s = getStallById(stallId);
+            if (!s) return;
+            const place = getPlaceById(s.placeId);
+            const dietTags = [
+                s.vegan ? "100% Vegan" : null,
+                s.vegetarian ? "Vegetarián" : null,
+                s.glutenFree ? "Certifikovaně Bez lepku" : null
+            ].filter(Boolean).join(" · ");
+
+            const box = document.getElementById("stall-detail-content");
+            box.innerHTML = `
+                <div class="border-bottom border-dark pb-3 mb-3">
+                    <div class="small fw-bold text-secondary mb-1">
+                        ${s.hotdogType} · Pálivost: ${s.spicinessLevel}${dietTags ? ` · ${dietTags}` : ''}
+                    </div>
+                    <h1 class="h2 fw-bold mb-2">${s.name}</h1>
+                    <p class="lead mb-0">${s.description}</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-7">
+                        <h2 class="h5 fw-bold mb-3">Menu a ceník stánku:</h2>
+                        <ul class="list-group border border-dark mb-3">
+                            ${s.menu.map(m => `
+                                <li class="list-group-item d-flex justify-content-between align-items-center border-bottom border-dark">
+                                    <span>${m.item}</span>
+                                    <strong class="ms-2 text-nowrap">${m.price}</strong>
+                                </li>
+                            `).join("")}
+                        </ul>
+
+                        <div class="p-3 border border-2 border-dark bg-light">
+                            <h3 class="h6 fw-bold">Oficiální přehled alergenů v nabídce stánku:</h3>
+                            <p class="mb-1"><strong>Alergeny dle EU legislativy:</strong> ${s.allergens.join(", ")}</p>
+                            <p class="small text-secondary mb-0">
+                                Informace o křížové kontaminaci a kompletní tabulku alergenů najdete v sekci 
+                                <a href="#prakticke-informace" onclick="navigate('prakticke-informace', 'sec-alergeny'); return false;" class="text-dark fw-bold">Praktické informace – Alergeny</a>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="p-3 border border-2 border-dark bg-light h-100">
+                            <h2 class="h5 fw-bold mb-2">Poloha stánku v areálu:</h2>
+                            <p class="mb-2"><strong>Scéna / Zóna:</strong> <a href="#misto-detail" onclick="openPlaceDetail('${place.id}'); return false;" class="text-dark fw-bold">${place.name} (${place.zone})</a></p>
+                            <div class="wf-img-placeholder mb-3" style="min-height: 150px;">
+                                <div>
+                                    <i class="bi bi-geo-alt-fill fs-3 d-block" aria-hidden="true"></i>
+                                    [MAPA UMÍSTĚNÍ STÁNKU]<br>
+                                    ${place.name} – Stánek #${s.id.toUpperCase()}
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-wf-outline w-100" onclick="openPlaceDetail('${place.id}')">
+                                Zobrazit program v okolí (${place.name})
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            navigate("stanek-detail", null, s.id, s.name);
+        }
+
+        // F3 + F5: Správa Mého programu a detekce časového překrývání
+        function toggleMyProgram(progId) {
+            const idx = myProgramIds.indexOf(progId);
+            if (idx > -1) {
+                myProgramIds.splice(idx, 1);
+            } else {
+                myProgramIds.push(progId);
+            }
+            updateMyProgramBadges();
+            renderNowPlaying();
+            if (document.getElementById("view-program").classList.contains("active")) renderProgramList();
+            if (document.getElementById("view-muj-program").classList.contains("active")) renderMyProgram();
+        }
+
+        // Pomocná funkce: detekuje, zda se 2 položky překrývají (stejný den a překrývající se časy)
+        function findConflictingIds(selectedEvents) {
+            const conflictSet = new Set();
+            for (let i = 0; i < selectedEvents.length; i++) {
+                for (let j = i + 1; j < selectedEvents.length; j++) {
+                    const a = selectedEvents[i];
+                    const b = selectedEvents[j];
+                    if (a.day === b.day && a.start < b.end && b.start < a.end) {
+                        conflictSet.add(a.id);
+                        conflictSet.add(b.id);
+                    }
+                }
+            }
+            return conflictSet;
+        }
+
+        function updateMyProgramBadges() {
+            const selectedEvents = myProgramIds.map(id => getProgramById(id)).filter(Boolean);
+            const conflicts = findConflictingIds(selectedEvents);
+            document.getElementById("my-program-badge").textContent = selectedEvents.length;
+
+            const conflictBadge = document.getElementById("my-program-conflict-badge");
+            if (conflicts.size > 0) {
+                conflictBadge.classList.remove("d-none");
+            } else {
+                conflictBadge.classList.add("d-none");
+            }
+        }
+
+        function renderMyProgram() {
+            const dayOrder = { "Pátek 20. 8.": 1, "Sobota 21. 8.": 2, "Neděle 22. 8.": 3 };
+            const selectedEvents = myProgramIds
+                .map(id => getProgramById(id))
+                .filter(Boolean)
+                .sort((a, b) => {
+                    if (dayOrder[a.day] !== dayOrder[b.day]) return dayOrder[a.day] - dayOrder[b.day];
+                    return a.start.localeCompare(b.start);
+                });
+
+            const conflicts = findConflictingIds(selectedEvents);
+            const alertBox = document.getElementById("conflict-alert-box");
+            if (conflicts.size > 0) {
+                alertBox.classList.remove("d-none");
+                document.getElementById("conflict-alert-details").textContent =
+                    `Ve vašem výběru se časově překrývají ${conflicts.size} položky ve stejný čas. Doporučujeme jednu z kolidujících akcí odebrat.`;
+            } else {
+                alertBox.classList.add("d-none");
+            }
+
+            const container = document.getElementById("my-program-container");
+            if (selectedEvents.length === 0) {
+                container.innerHTML = `
+                    <div class="wf-box p-4 text-center">
+                        <p class="mb-3">Váš osobní program je zatím prázdný.</p>
+                        <a href="#program" onclick="navigate('program'); return false;" class="btn btn-wf-primary">Přejít do Programu a vybrat akce</a>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = `<div class="row g-3">` + selectedEvents.map(ev => {
+                const place = getPlaceById(ev.placeId);
+                const perf = getPerformerById(ev.performerId);
+                const hasConflict = conflicts.has(ev.id);
+
+                return `
+                <div class="col-12">
+                    <article class="wf-box p-3 ${hasConflict ? 'border-danger border-3 bg-danger-subtle' : ''}">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div>
+                                <div class="small fw-bold mb-1">
+                                    ${hasConflict ? '<span class="text-danger text-uppercase me-2"><i class="bi bi-exclamation-octagon me-1"></i>Časový překryv (kolize)</span>' : ''}
+                                    <span>${ev.day} | <time>${ev.start}–${ev.end}</time></span> · <span class="text-uppercase text-secondary">${ev.type}</span>
+                                </div>
+                                <h2 class="h5 fw-bold mb-1">
+                                    <a href="#program-detail" onclick="openProgramDetail('${ev.id}'); return false;" class="text-dark">${ev.title}</a>
+                                </h2>
+                                <p class="small mb-0">
+                                    <strong>Místo:</strong> <a href="#misto-detail" onclick="openPlaceDetail('${place.id}'); return false;" class="text-dark">${place.name}</a> · 
+                                    <strong>Účinkující:</strong> <a href="#ucinkujici-detail" onclick="openPerformerDetail('${perf.id}'); return false;" class="text-dark">${perf.name}</a>
+                                </p>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-sm btn-wf-outline" onclick="openProgramDetail('${ev.id}')">Detail</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger border-2 fw-bold" onclick="toggleMyProgram('${ev.id}')">
+                                    Odebrat z programu
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>`;
+            }).join("") + `</div>`;
+        }
+
+        // Scénář S1: Načte 3 sobotní položky (soutěž + koncert), z nichž dvě se překrývají
+        function loadDemoScenarioS1() {
+            // p22 = Sobota 13:00-14:00 (Soutěž), p21 = Sobota 13:00-14:00 (Koncert -> kolize!), p37 = Sobota 20:30-21:45 (Večerní koncert)
+            myProgramIds = ["p22", "p21", "p37"];
+            updateMyProgramBadges();
+            navigate("muj-program");
+        }
+
+        function clearMyProgram() {
+            myProgramIds = [];
+            updateMyProgramBadges();
+            renderMyProgram();
+        }
+
+        // P8 + F2: Vyhledávání napříč účinkujícími, programem, místy a stánky (Scénář S3)
+        function handleHeaderSearch(e) {
+            e.preventDefault();
+            const q = document.getElementById("header-search-input").value;
+            executeSearch(q);
+        }
+
+        function handlePageSearch(e) {
+            e.preventDefault();
+            const q = document.getElementById("page-search-input").value;
+            executeSearch(q);
+        }
+
+        function executeSearch(queryStr) {
+            const q = (queryStr || "").trim();
+            document.getElementById("header-search-input").value = q;
+            document.getElementById("page-search-input").value = q;
+            navigate("hledani", null, encodeURIComponent(q));
+
+            const qLow = q.toLowerCase();
+            const matchedPerformers = DATA_JSON.performers.filter(u =>
+                u.name.toLowerCase().includes(qLow) || u.role.toLowerCase().includes(qLow) || u.bio.toLowerCase().includes(qLow)
+            );
+            const matchedProgram = DATA_JSON.program.filter(p =>
+                p.title.toLowerCase().includes(qLow) || p.description.toLowerCase().includes(qLow) || p.type.toLowerCase().includes(qLow)
+            );
+            const matchedStalls = DATA_JSON.stalls.filter(s =>
+                s.name.toLowerCase().includes(qLow) || s.description.toLowerCase().includes(qLow) || s.hotdogType.toLowerCase().includes(qLow)
+            );
+            const matchedPlaces = DATA_JSON.places.filter(m =>
+                m.name.toLowerCase().includes(qLow) || m.description.toLowerCase().includes(qLow)
+            );
+
+            const container = document.getElementById("search-results-container");
+            container.innerHTML = `
+                <div class="mb-3 fw-bold">Výsledky pro dotaz „${q || "vše"}“:</div>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="wf-box p-3 h-100">
+                            <h2 class="h5 fw-bold border-bottom border-dark pb-2">Nalezení účinkující (${matchedPerformers.length})</h2>
+                            ${matchedPerformers.length === 0 ? '<p class="small text-secondary mb-0">Žádný účinkující nenalezen.</p>' :
+                                matchedPerformers.slice(0, 6).map(u => `
+                                    <div class="py-2 border-bottom border-secondary d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <a href="#ucinkujici-detail" onclick="openPerformerDetail('${u.id}'); return false;" class="fw-bold text-dark">${u.name}</a>
+                                            <span class="d-block small text-secondary">${u.role}</span>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-wf-outline" onclick="openPerformerDetail('${u.id}')">Detail</button>
+                                    </div>
+                                `).join("")}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="wf-box p-3 h-100">
+                            <h2 class="h5 fw-bold border-bottom border-dark pb-2">Nalezené programové položky (${matchedProgram.length})</h2>
+                            ${matchedProgram.length === 0 ? '<p class="small text-secondary mb-0">Žádná programová položka nenalezena.</p>' :
+                                matchedProgram.slice(0, 6).map(ev => `
+                                    <div class="py-2 border-bottom border-secondary d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <a href="#program-detail" onclick="openProgramDetail('${ev.id}'); return false;" class="fw-bold text-dark">${ev.title}</a>
+                                            <span class="d-block small text-secondary">${ev.day} (${ev.start}–${ev.end}) · ${ev.type}</span>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-wf-outline" onclick="openProgramDetail('${ev.id}')">Detail</button>
+                                    </div>
+                                `).join("")}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="wf-box p-3 h-100">
+                            <h2 class="h5 fw-bold border-bottom border-dark pb-2">Nalezené stánky s jídlem (${matchedStalls.length})</h2>
+                            ${matchedStalls.length === 0 ? '<p class="small text-secondary mb-0">Žádný stánek nenalezen.</p>' :
+                                matchedStalls.map(s => `
+                                    <div class="py-2 border-bottom border-secondary d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <a href="#stanek-detail" onclick="openStallDetail('${s.id}'); return false;" class="fw-bold text-dark">${s.name}</a>
+                                            <span class="d-block small text-secondary">${s.hotdogType} · ${s.spiciness}</span>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-wf-outline" onclick="openStallDetail('${s.id}')">Detail</button>
+                                    </div>
+                                `).join("")}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="wf-box p-3 h-100">
+                            <h2 class="h5 fw-bold border-bottom border-dark pb-2">Nalezená místa a scény (${matchedPlaces.length})</h2>
+                            ${matchedPlaces.length === 0 ? '<p class="small text-secondary mb-0">Žádné místo nenalezeno.</p>' :
+                                matchedPlaces.map(m => `
+                                    <div class="py-2 border-bottom border-secondary d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <a href="#misto-detail" onclick="openPlaceDetail('${m.id}'); return false;" class="fw-bold text-dark">${m.name}</a>
+                                            <span class="d-block small text-secondary">${m.zone}</span>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-wf-outline" onclick="openPlaceDetail('${m.id}')">Detail</button>
+                                    </div>
+                                `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // F7: Vyhodnocení kvízu „Je hot dog sendvič?“
+        function evaluateQuiz(e) {
+            e.preventDefault();
+            const formData = new FormData(document.getElementById("quiz-form"));
+            const counts = { purist: 0, sandwich: 0, taco: 0 };
+            for (const [, val] of formData.entries()) {
+                if (counts[val] !== undefined) counts[val]++;
+            }
+
+            let title = "";
+            let desc = "";
+            if (counts.purist >= counts.sandwich && counts.purist >= counts.taco) {
+                title = "Váš verdikt: Ortodoxní Párkový Purista (Hot dog NENÍ sendvič!)";
+                desc = "Pro vás je hot dog suverénní gastronomická entita. Srovnávat párek v rohlíku se sendvičem považujete za kulinářskou urážku. V Sendvičovém tribunálu budete sedět v první řadě obhajoby!";
+            } else if (counts.sandwich >= counts.taco) {
+                title = "Váš verdikt: Funkční Sendvičový Analytik (Hot dog JE sendvič!)";
+                desc = "Díváte se na svět pragmaticky: masová či rostlinná náplň vložená do rozkrojeného pečiva naplňuje definici sendviče. Doporučujeme debatu s JUDr. Otakarem Kůrkou!";
+            } else {
+                title = "Váš verdikt: Radikální Geometr Škrobu (Hot dog je ve skutečnosti TACO!)";
+                desc = "Řídíte se slavným Pravidlem krychle (Cube Rule of Food): pečivo obepínající náplň ze tří stran ve tvaru písmene U dělá z hot dogu středoevropské příbuzné mexického taca!";
+            }
+
+            const resBox = document.getElementById("quiz-result-box");
+            resBox.classList.remove("d-none");
+            resBox.innerHTML = `
+                <h2 class="h4 fw-bold mb-2">${title}</h2>
+                <p class="mb-3">${desc}</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm btn-wf-primary" onclick="openPlaceDetail('m3')">
+                        Zobrazit program debat v Sendvičovém tribunálu
+                    </button>
+                    <button type="button" class="btn btn-sm btn-wf-outline" onclick="navigate('stanky')">
+                        Jít to oslavit ke stánkům s jídlem
+                    </button>
+                </div>
+            `;
+            resBox.scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Inicializace po načtení
+        window.addEventListener("DOMContentLoaded", () => {
+            updateMyProgramBadges();
+            renderNowPlaying();
+            renderFeaturedPerformers();
+        });
+    </script>
+</body>
+</html>

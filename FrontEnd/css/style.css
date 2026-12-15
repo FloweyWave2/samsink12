@@ -1,0 +1,1973 @@
+/* ==========================================================================
+   GLIZZY FEST 2027 – hlavní styl webu
+   Autor designu: David Bhuiyan
+
+   Princip: HTML se NEMĚNÍ. Styl cílí výhradně na sémantické elementy,
+   atributy (aria-*, href, role, type) a strukturu (:has, >, ~).
+   Jediný potřebný zásah do HTML je připojení souborů v <head>:
+   <link rel="stylesheet" href="css/style.css">
+   <script src="js/main.js" defer></script>
+
+   Přístup: mobile-first (základ = mobil, @media přidávají větší obrazovky),
+   barvy a rozměry v CSS proměnných, kontrast textu dle WCAG 2.0 AA.
+
+   Obsah:
+   1.  Fonty a proměnné
+   2.  Reset a základ
+   3.  Typografie
+   4.  Odkaz „Přeskočit na obsah“ a přístupnost
+   5.  Záhlaví webu (logo, hledání, navigace)
+   6.  Drobečková navigace
+   7.  Hlavní obsah – rozvržení
+   8.  Hero sekce (úvodní stránka)
+   9.  Karty (article) a mřížky karet
+   10. Tlačítka a akční odkazy
+   11. Formuláře a filtry
+   12. Kvíz
+   13. Můj program – kolize
+   14. Detailní stránky
+   15. Tabulky, adresy, FAQ, kotvy
+   16. Zástupné obrázky / mapy (figure)
+   17. Patička
+   18. Větší obrazovky (@media)
+   19. Stavy z JavaScriptu (main.js)
+   20. Obrázky
+   21. Barevné odlišení typů akcí a diet
+   22. Omezení pohybu a tisk
+   ========================================================================== */
+
+
+/* 1. FONTY A PROMĚNNÉ
+   ------------------------------------------------------------------------ */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+    /* Paleta – navazuje na prezentaci „Glizzy Fest – návrh webu“ */
+    --c-brown-900: #24150d;   /* tmavé pozadí (záhlaví, hero, patička) */
+    --c-brown-700: #3a2618;   /* hlavní text na světlém pozadí */
+    --c-brown-500: #6b4f3a;   /* vedlejší text, meta informace */
+    --c-mustard:   #f5b921;   /* hořčice – hlavní akcent */
+    --c-mustard-d: #e0a30c;   /* hořčice – hover */
+    --c-ketchup:   #c8341f;   /* kečup – druhý akcent */
+    --c-ketchup-d: #a32816;   /* kečup – text/odkazy (kontrast AA) */
+    --c-bun:       #e9b872;   /* rohlík – dekorace */
+    --c-cream:     #fff8ec;   /* pozadí stránky */
+    --c-card:      #fffdf7;   /* pozadí karet */
+    --c-line:      #efdfc3;   /* rámečky */
+    --c-white:     #ffffff;
+
+    /* Písmo */
+    --f-display: "Oswald", "Arial Narrow", Impact, sans-serif;
+    --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+    /* Rozměry */
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --radius-pill: 999px;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4.5rem;
+    --container: 1180px;
+    --gutter: clamp(1rem, 4vw, 2rem);
+
+    /* Stíny a přechody */
+    --shadow-s: 0 1px 2px rgba(36, 21, 13, .06), 0 2px 6px rgba(36, 21, 13, .05);
+    --shadow-m: 0 6px 20px rgba(36, 21, 13, .10);
+    --ease: 180ms ease;
+}
+
+
+/* 2. RESET A ZÁKLAD
+   ------------------------------------------------------------------------ */
+/* Atribut hidden (používá ho JavaScript u filtrů) musí vyhrát nad display: flex/grid */
+[hidden] {
+    display: none !important;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h, 180px) + 1.5rem);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--c-cream);
+    color: var(--c-brown-700);
+    font-family: var(--f-body);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+main {
+    flex: 1;
+}
+
+img,
+svg {
+    max-width: 100%;
+    display: block;
+}
+
+ul,
+ol {
+    padding-left: 1.25rem;
+}
+
+
+/* 3. TYPOGRAFIE
+   ------------------------------------------------------------------------ */
+h1, h2, h3, h4 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--c-brown-900);
+    letter-spacing: .01em;
+    margin: 0 0 var(--space-3);
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); text-transform: uppercase; }
+h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.15rem; }
+
+p {
+    margin: 0 0 var(--space-4);
+}
+
+a {
+    color: var(--c-ketchup-d);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: color var(--ease), background-color var(--ease);
+}
+
+a:hover {
+    color: var(--c-ketchup);
+    text-decoration-color: var(--c-mustard);
+}
+
+strong {
+    font-weight: 600;
+    color: var(--c-brown-900);
+}
+
+time {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* 4. PŘESKOČIT NA OBSAH + PŘÍSTUPNOST
+   ------------------------------------------------------------------------ */
+
+/* Odkaz „Přeskočit na hlavní obsah“ – skrytý, objeví se při tabulátoru */
+body > a[href="#main-content"] {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 100;
+    padding: var(--space-2) var(--space-4);
+    background: var(--c-mustard);
+    color: var(--c-brown-900);
+    font-weight: 700;
+    border-radius: var(--radius-s);
+    transform: translateY(-200%);
+    transition: transform var(--ease);
+}
+
+body > a[href="#main-content"]:focus {
+    transform: translateY(0);
+}
+
+/* Výrazné zaměření pro ovládání klávesnicí */
+:focus-visible {
+    outline: 3px solid var(--c-mustard);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+main :focus-visible {
+    outline-color: var(--c-ketchup);
+}
+
+::selection {
+    background: var(--c-mustard);
+    color: var(--c-brown-900);
+}
+
+
+/* 5. ZÁHLAVÍ WEBU
+   ------------------------------------------------------------------------
+   Struktura: body > header > nav > [div(logo), div(hledání + Můj program), ul]
+   Pozor: <header> je i uvnitř karet, proto vždy „body > header“. */
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--c-brown-900);
+    color: var(--c-cream);
+    border-bottom: 4px solid var(--c-mustard);
+}
+
+body > header > nav {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--space-3) var(--gutter) 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "logo  tools"
+        "menu  menu";
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+}
+
+/* Logo */
+body > header > nav > div:first-child {
+    grid-area: logo;
+}
+
+body > header > nav > div:first-child a {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--c-mustard);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body > header > nav > div:first-child a:hover {
+    color: var(--c-white);
+}
+
+/* Nástroje: hledání + Můj program (dle specifikace vždy viditelné) */
+body > header > nav > div:nth-child(2) {
+    grid-area: tools;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+body > header form[role="search"] {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex: 1;
+    max-width: 22rem;
+    background: rgba(255, 248, 236, .1);
+    border: 1px solid rgba(255, 248, 236, .2);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--ease), border-color var(--ease);
+}
+
+body > header form[role="search"]:focus-within {
+    background: rgba(255, 248, 236, .16);
+    border-color: var(--c-mustard);
+}
+
+/* Popisek zůstává pro čtečky obrazovky, vizuálně se skryje */
+body > header form[role="search"] label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+body > header input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    background: transparent;
+    border: 0;
+    color: var(--c-cream);
+    font: inherit;
+    font-size: .9rem;
+}
+
+body > header input[type="search"]::placeholder {
+    color: rgba(255, 248, 236, .6);
+}
+
+body > header input[type="search"]:focus {
+    outline: none;
+}
+
+body > header form[role="search"] button {
+    margin: 3px;
+    padding: var(--space-1) var(--space-3);
+    background: var(--c-mustard);
+    color: var(--c-brown-900);
+    border: 0;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body > header form[role="search"] button:hover {
+    background: var(--c-white);
+}
+
+/* Odkaz „Můj program (2)“ */
+body > header a[href="muj-program.html"] {
+    flex-shrink: 0;
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid var(--c-mustard);
+    border-radius: var(--radius-pill);
+    color: var(--c-mustard);
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body > header a[href="muj-program.html"]::before {
+    content: "★ ";
+}
+
+body > header a[href="muj-program.html"]:hover {
+    background: var(--c-mustard);
+    color: var(--c-brown-900);
+}
+
+/* Hlavní menu – na mobilu vodorovně posuvný pruh (bez JavaScriptu) */
+body > header nav > ul {
+    grid-area: menu;
+    display: flex;
+    gap: var(--space-1);
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) var(--space-3);
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+body > header nav > ul::-webkit-scrollbar {
+    display: none;
+}
+
+body > header nav > ul a {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+    color: var(--c-cream);
+    font-weight: 500;
+    font-size: .95rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body > header nav > ul a:hover {
+    background: rgba(245, 185, 33, .15);
+    color: var(--c-mustard);
+}
+
+/* Na mobilu se vejde jen „★“ + číslo: text odkazu Můj program zkrátíme */
+@media (max-width: 559px) {
+    body > header > nav {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "logo"
+            "tools"
+            "menu";
+    }
+
+    body > header form[role="search"] {
+        max-width: none;
+    }
+}
+
+
+/* 6. DROBEČKOVÁ NAVIGACE
+   ------------------------------------------------------------------------ */
+nav[aria-label="Drobečková navigace"] {
+    max-width: var(--container);
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-4) var(--gutter) 0;
+    font-size: .875rem;
+}
+
+nav[aria-label="Drobečková navigace"] ol {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--c-brown-500);
+}
+
+nav[aria-label="Drobečková navigace"] li + li::before {
+    content: "›";
+    margin: 0 var(--space-2);
+    color: var(--c-ketchup);
+    font-weight: 700;
+}
+
+nav[aria-label="Drobečková navigace"] a {
+    color: var(--c-brown-500);
+    text-decoration: none;
+}
+
+nav[aria-label="Drobečková navigace"] a:hover {
+    color: var(--c-ketchup-d);
+    text-decoration: underline;
+}
+
+nav[aria-label="Drobečková navigace"] [aria-current="page"] {
+    color: var(--c-brown-900);
+    font-weight: 600;
+}
+
+
+/* 7. HLAVNÍ OBSAH – ROZVRŽENÍ
+   ------------------------------------------------------------------------ */
+main {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--space-5) var(--gutter) var(--space-8);
+}
+
+/* Úvodní odstavec pod H1 – o něco větší */
+main h1 + p {
+    max-width: 65ch;
+    font-size: 1.1rem;
+    color: var(--c-brown-500);
+}
+
+/* Sekce uvnitř stránky dostanou vzdušné odsazení */
+main > section + section,
+main > section > section,
+main > article > section {
+    margin-top: var(--space-7);
+}
+
+/* Nadpis sekce s hořčicovým podtržením */
+main > section > section > h2,
+main > article > section > h2 {
+    display: inline-block;
+    padding-bottom: var(--space-1);
+    border-bottom: 4px solid var(--c-mustard);
+}
+
+
+/* 8. HERO SEKCE (úvodní stránka)
+   ------------------------------------------------------------------------ */
+section:has(> #hero-heading) {
+    position: relative;
+    overflow: hidden;
+    /* roztáhne tmavou plochu přes celou šířku okna */
+    margin: calc(var(--space-5) * -1) calc(50% - 50vw) var(--space-7);
+    padding: var(--space-8) max(var(--gutter), calc(50vw - var(--container) / 2 + var(--gutter)));
+    background:
+        radial-gradient(circle at 85% 20%, rgba(245, 185, 33, .18), transparent 45%),
+        radial-gradient(circle at 10% 110%, rgba(200, 52, 31, .25), transparent 40%),
+        var(--c-brown-900);
+    color: var(--c-cream);
+}
+
+#hero-heading {
+    max-width: 16ch;
+    font-size: clamp(2.4rem, 8vw, 4.75rem);
+    font-weight: 700;
+    line-height: 1.02;
+    color: var(--c-mustard);
+}
+
+/* Datum a místo jako „pilulka“ */
+/* „section >“ zvyšuje váhu pravidla, aby ho nepřepsalo „#hero-heading ~ p“ níže */
+section > #hero-heading + p {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    background: var(--c-mustard);
+    color: var(--c-brown-900);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: .95rem;              /* velikost textu pilulky s datem */
+    max-width: none;                /* na tabletu se nesmí zúžit a zalomit */
+}
+
+/* Mobil: datum a místo vždy na jednom řádku, písmo se zmenší podle šířky displeje */
+@media (max-width: 559px) {
+    section > #hero-heading + p {
+        padding: var(--space-2) var(--space-3);
+        font-size: min(2.9vw, .95rem);  /* ≈ 11,3 px na iPhonu (390 px), nikdy víc než desktop */
+        letter-spacing: -.01em;
+        white-space: nowrap;
+    }
+}
+
+#hero-heading ~ p {
+    max-width: 60ch;
+    color: rgba(255, 248, 236, .85);
+    font-size: 1.1rem;
+}
+
+/* Řádek s CTA odkazy: skryjeme oddělovače „|“ (font-size: 0 na rodiči) */
+#hero-heading ~ p:has(> a + a) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    font-size: 0;
+}
+
+#hero-heading ~ p:has(> a + a) a {
+    flex: 1 1 auto;
+    text-align: center;
+    white-space: nowrap;
+    padding: var(--space-3) var(--space-5);
+    border: 2px solid var(--c-cream);
+    border-radius: var(--radius-pill);
+    color: var(--c-cream);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#hero-heading ~ p:has(> a + a) a:first-child {
+    background: var(--c-mustard);
+    border-color: var(--c-mustard);
+    color: var(--c-brown-900);
+}
+
+#hero-heading ~ p:has(> a + a) a:hover {
+    background: var(--c-cream);
+    border-color: var(--c-cream);
+    color: var(--c-brown-900);
+}
+
+/* Ilustrace v hero – zatím zástupná: kreslený hot dog z CSS */
+section:has(> #hero-heading) figure {
+    display: none;
+}
+
+section:has(> #hero-heading)::after {
+    content: "";
+    position: absolute;
+    right: -4rem;
+    bottom: 3rem;
+    width: 22rem;
+    height: 9rem;
+    /* rohlík + párek + hořčice, čistě z gradientů */
+    background:
+        repeating-linear-gradient(115deg, transparent 0 14px, var(--c-mustard) 14px 18px, transparent 18px 30px) center / 76% 10px no-repeat,
+        linear-gradient(var(--c-ketchup), var(--c-ketchup)) center / 92% 2.4rem no-repeat,
+        linear-gradient(var(--c-bun), #d79a4f);
+    border-radius: 4.5rem;
+    opacity: .2;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+
+/* 9. KARTY (article) A MŘÍŽKY KARET
+   ------------------------------------------------------------------------ */
+
+/* Každá sekce, která přímo obsahuje karty, se stane mřížkou.
+   Nadpisy a odstavce v ní se roztáhnou přes celou šířku. */
+section:has(> article) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: var(--space-4);
+    align-items: stretch;
+}
+
+section:has(> article) > :not(article) {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+/* Samotná karta (ne celé detailní stránky „main > article“) */
+section > article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-5);
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-s);
+    transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+section > article:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-m);
+    border-color: var(--c-bun);
+}
+
+/* Poslední odstavec (odkazy) se přilepí ke spodku karty */
+section > article > p:last-child {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding-top: var(--space-3);
+}
+
+/* Meta řádek v záhlaví karty (den · čas | typ) */
+section > article > header > p {
+    margin-bottom: var(--space-2);
+    color: var(--c-brown-500);
+    font-size: .8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+section > article > header > p strong {
+    color: var(--c-ketchup-d);
+}
+
+/* Nadpisy karet – jednotná velikost bez ohledu na h2/h3/h4 */
+section > article h2,
+section > article h3,
+section > article h4 {
+    font-size: 1.3rem;
+    margin-bottom: var(--space-3);
+}
+
+section > article :is(h2, h3, h4) a {
+    color: var(--c-brown-900);
+    text-decoration: none;
+}
+
+section > article :is(h2, h3, h4) a:hover {
+    color: var(--c-ketchup-d);
+}
+
+/* Celá karta klikatelná přes odkaz v nadpisu (rozšířená klikací plocha) */
+section > article :is(h2, h3, h4) a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-m);
+}
+
+/* ostatní odkazy v kartě musí zůstat nad touto plochou */
+section > article p a {
+    position: relative;
+    z-index: 1;
+}
+
+section > article > p {
+    font-size: .95rem;
+}
+
+/* Karta stánku/programu: řádky „Místo:“, „Účinkující:“ atd. menší */
+section > article > p:has(> strong:first-child) {
+    margin-bottom: var(--space-2);
+    font-size: .9rem;
+}
+
+/* „Doporučujeme vyzkoušet“ na úvodu: kvíz jako kečupová karta */
+article[aria-labelledby="quiz-promo-heading"] {
+    background: var(--c-ketchup);
+    border-color: var(--c-ketchup);
+    color: var(--c-white);
+}
+
+article[aria-labelledby="quiz-promo-heading"] h3 {
+    color: var(--c-white);
+}
+
+article[aria-labelledby="quiz-promo-heading"] a {
+    color: var(--c-white); /* bílá na kečupu 5,3:1 (AA) */
+}
+
+article[aria-labelledby="food-promo-heading"] {
+    background: var(--c-mustard);
+    border-color: var(--c-mustard);
+}
+
+article[aria-labelledby="food-promo-heading"] a {
+    color: var(--c-brown-900);
+}
+
+/* „Právě probíhá“ – červená tečka u stavu */
+section:has(> #now-playing-heading) > p:not(:has(a)) {
+    color: var(--c-brown-500);
+    font-size: .9rem;
+}
+
+section:has(> #now-playing-heading) article > header > p strong::before {
+    content: "";
+    display: inline-block;
+    width: .55rem;
+    height: .55rem;
+    margin-right: .4rem;
+    border-radius: 50%;
+    background: var(--c-ketchup);
+    animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(200, 52, 31, .5); }
+    50%      { box-shadow: 0 0 0 .35rem rgba(200, 52, 31, 0); }
+}
+
+
+/* 10. TLAČÍTKA A AKČNÍ ODKAZY
+   ------------------------------------------------------------------------ */
+button,
+input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px; /* dotyková plocha pro mobil */
+    padding: var(--space-2) var(--space-5);
+    background: var(--c-ketchup);
+    color: var(--c-white);
+    border: 2px solid var(--c-ketchup);
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--ease), border-color var(--ease), transform var(--ease);
+}
+
+button:hover {
+    background: var(--c-ketchup-d);
+    border-color: var(--c-ketchup-d);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+/* Řádek akcí v kartě: „Detail akce | + Přidat do Mého programu“
+   → dvě tlačítka, oddělovač „|“ zmizí díky font-size: 0 */
+p:has(> a + a[href="muj-program.html"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: 0 !important;
+}
+
+p:has(> a + a[href="muj-program.html"]) > a {
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: var(--space-1) var(--space-4);
+    border-radius: var(--radius-pill);
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* sekundární: Detail */
+p:has(> a + a[href="muj-program.html"]) > a:first-child {
+    border: 2px solid var(--c-line);
+    color: var(--c-brown-700);
+}
+
+p:has(> a + a[href="muj-program.html"]) > a:first-child:hover {
+    border-color: var(--c-brown-700);
+}
+
+/* primární: Přidat do Mého programu */
+main a[href="muj-program.html"]:not(nav a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: var(--space-1) var(--space-4);
+    background: var(--c-mustard);
+    color: var(--c-brown-900);
+    border: 2px solid var(--c-mustard);
+    border-radius: var(--radius-pill);
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+main a[href="muj-program.html"]:not(nav a):hover {
+    background: var(--c-mustard-d);
+    border-color: var(--c-mustard-d);
+}
+
+/* Odkazy „… →“ na konci karet: decentní, s posunem šipky */
+section > article > p:last-child > a:only-child:not([href="muj-program.html"]) {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+section > article > p:last-child > a:only-child:not([href="muj-program.html"]):hover {
+    text-decoration: underline;
+}
+
+
+/* 11. FORMULÁŘE A FILTRY
+   ------------------------------------------------------------------------ */
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+main form {
+    margin: var(--space-5) 0 var(--space-6);
+}
+
+/* Panel filtrů */
+main form > fieldset {
+    margin: 0;
+    padding: var(--space-5);
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-s);
+}
+
+main form > fieldset > legend {
+    float: left; /* legend jinak „sedí“ na rámečku */
+    width: 100%;
+    margin-bottom: var(--space-4);
+    padding: 0;
+    font-family: var(--f-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--c-brown-900);
+}
+
+main form > fieldset > legend + * {
+    clear: both;
+}
+
+main form label {
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--c-brown-900);
+}
+
+/* label + pole pod sebou */
+main form p:has(> label + :is(select, input)) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+main select,
+main input[type="search"],
+main input[type="text"],
+main input[type="email"] {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    background: var(--c-white);
+    border: 2px solid var(--c-line);
+    border-radius: var(--radius-s);
+    transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+main select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--c-ketchup) 50%),
+        linear-gradient(135deg, var(--c-ketchup) 50%, transparent 50%);
+    background-position:
+        calc(100% - 1.15rem) 50%,
+        calc(100% - .8rem) 50%;
+    background-size: .35rem .35rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+main select:hover,
+main input[type="search"]:hover {
+    border-color: var(--c-bun);
+}
+
+main select:focus,
+main input[type="search"]:focus {
+    border-color: var(--c-mustard);
+    box-shadow: 0 0 0 4px rgba(245, 185, 33, .25);
+    outline: none;
+}
+
+/* Vnořená skupina zaškrtávátek (Typ akce, Dieta…) → pilulky */
+main form fieldset fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    border: 0;
+}
+
+main form fieldset fieldset > legend {
+    width: 100%;
+    margin-bottom: var(--space-2);
+    padding: 0;
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--c-brown-900);
+}
+
+label:has(> input[type="checkbox"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: var(--space-1) var(--space-4) var(--space-1) var(--space-3);
+    background: var(--c-white);
+    border: 2px solid var(--c-line);
+    border-radius: var(--radius-pill);
+    font-weight: 500 !important;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--ease), border-color var(--ease);
+}
+
+label:has(> input[type="checkbox"]):hover {
+    border-color: var(--c-bun);
+}
+
+label:has(> input[type="checkbox"]:checked) {
+    background: var(--c-mustard);
+    border-color: var(--c-mustard);
+    color: var(--c-brown-900);
+}
+
+label:has(> input:focus-visible) {
+    outline: 3px solid var(--c-ketchup);
+    outline-offset: 2px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--c-ketchup);
+    cursor: pointer;
+}
+
+/* Řádek s tlačítkem a odkazem „Resetovat filtry“ */
+main form p:has(> button) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin: var(--space-2) 0 0;
+}
+
+main form p:has(> button) a {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--c-brown-500);
+}
+
+/* Vyhledávání na stránce výsledků: pole + tlačítko vedle sebe */
+main form[role="search"]:not(:has(fieldset)) {
+    padding: var(--space-4);
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-l);
+}
+
+main form[role="search"]:not(:has(fieldset)) p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+}
+
+main form[role="search"]:not(:has(fieldset)) label {
+    width: 100%;
+}
+
+main form[role="search"]:not(:has(fieldset)) input {
+    flex: 1 1 16rem;
+    width: auto;
+}
+
+
+/* 12. KVÍZ
+   ------------------------------------------------------------------------ */
+form:has(input[type="radio"]) {
+    max-width: 760px;
+}
+
+form:has(input[type="radio"]) > fieldset {
+    margin-bottom: var(--space-5);
+}
+
+form:has(input[type="radio"]) > fieldset > legend {
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+form:has(input[type="radio"]) fieldset > p {
+    margin-bottom: var(--space-2);
+}
+
+/* Každá odpověď jako velká klikací karta */
+label:has(> input[type="radio"]) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--c-white);
+    border: 2px solid var(--c-line);
+    border-radius: var(--radius-m);
+    font-weight: 400 !important;
+    font-size: .95rem !important;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: border-color var(--ease), background-color var(--ease);
+}
+
+label:has(> input[type="radio"]) input {
+    flex-shrink: 0;
+    margin-top: .2rem;
+}
+
+label:has(> input[type="radio"]):hover {
+    border-color: var(--c-bun);
+}
+
+label:has(> input[type="radio"]:checked) {
+    background: #fff3d1;
+    border-color: var(--c-mustard);
+}
+
+form:has(input[type="radio"]) > p:has(> button) button {
+    padding-inline: var(--space-6);
+    font-size: 1.05rem;
+}
+
+
+/* 13. MŮJ PROGRAM – KOLIZE
+   ------------------------------------------------------------------------ */
+
+/* Upozornění na překrývání (role="alert") */
+section[role="alert"] {
+    display: block;
+    margin: var(--space-5) 0;
+    padding: var(--space-4) var(--space-5) var(--space-4) 4rem;
+    position: relative;
+    background: #fdebe7;
+    border: 2px solid var(--c-ketchup);
+    border-radius: var(--radius-m);
+}
+
+section[role="alert"]::before {
+    content: "!";
+    position: absolute;
+    left: var(--space-4);
+    top: var(--space-4);
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background: var(--c-ketchup);
+    color: var(--c-white);
+    border-radius: 50%;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+section[role="alert"] h2 {
+    display: block;
+    border: 0;
+    padding: 0;
+    font-size: 1.25rem;
+    color: var(--c-ketchup-d);
+}
+
+section[role="alert"] p {
+    margin: 0;
+}
+
+/* Uložené akce – seznam pod sebou (časová osa) */
+section[aria-labelledby="saved-events-heading"] {
+    grid-template-columns: 1fr;
+    max-width: 820px;
+}
+
+/* Kolidující karta = v záhlaví má <strong>[KOLIZE]</strong> */
+section[aria-labelledby="saved-events-heading"] > article:has(> header strong) {
+    border: 2px solid var(--c-ketchup);
+    border-left-width: 8px;
+}
+
+section[aria-labelledby="saved-events-heading"] > article > header strong {
+    display: inline-block;
+    margin-right: var(--space-2);
+    padding: 0 var(--space-2);
+    background: var(--c-ketchup);
+    color: var(--c-white);
+    border-radius: 4px;
+}
+
+/* „Místo: … | Účinkující: …“ */
+section[aria-labelledby="saved-events-heading"] > article > p:not(:last-child) {
+    font-size: .9rem;
+    color: var(--c-brown-500);
+}
+
+/* Odebrat z programu = obrysové tlačítko (ne žluté) */
+section[aria-labelledby="saved-events-heading"] a[href="muj-program.html"] {
+    background: transparent !important;
+    border-color: var(--c-ketchup) !important;
+    color: var(--c-ketchup-d) !important;
+}
+
+section[aria-labelledby="saved-events-heading"] a[href="muj-program.html"]:hover {
+    background: var(--c-ketchup) !important;
+    color: var(--c-white) !important;
+}
+
+
+/* 14. DETAILNÍ STRÁNKY (main > article)
+   ------------------------------------------------------------------------ */
+main > article {
+    max-width: 860px;
+}
+
+main > article > header {
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-5);
+    border-bottom: 2px dashed var(--c-line);
+}
+
+main > article > header > p {
+    display: inline-block;
+    margin-bottom: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    background: var(--c-brown-900);
+    color: var(--c-cream);
+    border-radius: var(--radius-pill);
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .03em;
+}
+
+main > article > header > p strong {
+    color: var(--c-mustard);
+}
+
+main > article > p:first-of-type {
+    font-size: 1.1rem;
+}
+
+/* Účinkující / místo v detailu programu – box */
+main > article > section:has(> h3) {
+    padding: var(--space-5);
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-m);
+}
+
+main > article > section:has(> h3) > h2 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--c-brown-500);
+    border: 0;
+}
+
+
+/* 15. TABULKY, ADRESY, FAQ, KOTVY
+   ------------------------------------------------------------------------ */
+/* široká tabulka se na mobilu posouvá v sekci, stránka nepřetéká */
+section:has(> table) {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: var(--space-4) 0 var(--space-5);
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    font-size: .95rem;
+}
+
+th,
+td {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    background: var(--c-brown-900);
+    color: var(--c-mustard);
+    font-family: var(--f-display);
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    font-size: .85rem;
+}
+
+tbody tr + tr td {
+    border-top: 1px solid var(--c-line);
+}
+
+tbody tr:nth-child(even) {
+    background: #fff6e4;
+}
+
+/* ceny v posledním sloupci zarovnat doprava */
+td:last-child:not(:first-child) {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+address {
+    margin: var(--space-4) 0;
+    padding: var(--space-4) var(--space-5);
+    background: var(--c-card);
+    border-left: 6px solid var(--c-mustard);
+    border-radius: var(--radius-s);
+    font-style: normal;
+    line-height: 1.9;
+}
+
+main section > ul li {
+    margin-bottom: var(--space-2);
+}
+
+main section > ul li::marker {
+    color: var(--c-ketchup);
+}
+
+/* Rychlé kotvy na stránce Praktické informace */
+nav[aria-label="Sekce praktických informací"] {
+    margin: var(--space-5) 0 var(--space-6);
+    padding: var(--space-5);
+    background: var(--c-brown-900);
+    border-radius: var(--radius-l);
+}
+
+nav[aria-label="Sekce praktických informací"] h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--c-mustard);
+}
+
+nav[aria-label="Sekce praktických informací"] ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav[aria-label="Sekce praktických informací"] a {
+    display: inline-block;
+    padding: var(--space-2) var(--space-4);
+    background: rgba(255, 248, 236, .08);
+    border: 1px solid rgba(255, 248, 236, .2);
+    border-radius: var(--radius-pill);
+    color: var(--c-cream);
+    font-size: .9rem;
+    text-decoration: none;
+}
+
+nav[aria-label="Sekce praktických informací"] a:hover {
+    background: var(--c-mustard);
+    border-color: var(--c-mustard);
+    color: var(--c-brown-900);
+}
+
+/* FAQ – rozbalovací otázky */
+details {
+    margin-bottom: var(--space-3);
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-m);
+    transition: border-color var(--ease);
+}
+
+details[open] {
+    border-color: var(--c-mustard);
+}
+
+summary {
+    position: relative;
+    padding: var(--space-4) 3.5rem var(--space-4) var(--space-5);
+    cursor: pointer;
+    list-style: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "+";
+    position: absolute;
+    right: var(--space-4);
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-top: -1rem;
+    background: var(--c-mustard);
+    color: var(--c-brown-900);
+    border-radius: 50%;
+    font-weight: 700;
+    transition: transform var(--ease);
+}
+
+details[open] > summary::after {
+    transform: rotate(45deg);
+}
+
+details > :not(summary) {
+    margin: 0;
+    padding: 0 var(--space-5) var(--space-4);
+}
+
+
+/* 16. ZÁSTUPNÉ OBRÁZKY A MAPY (figure)
+   ------------------------------------------------------------------------
+   Ve wireframu jsou jen <figure><figcaption>[MAPA …]</figcaption></figure>.
+   Dokud tým nedodá obrázky, zobrazí se stylový zástupný blok. */
+main figure {
+    position: relative;
+    display: grid;
+    place-items: end start;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin: var(--space-5) 0;
+    padding: var(--space-4);
+    background:
+        radial-gradient(circle, rgba(58, 38, 24, .12) 1.5px, transparent 1.5px) 0 0 / 18px 18px,
+        linear-gradient(135deg, #fbe6bd, #f6d08a);
+    border: 2px dashed var(--c-bun);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+}
+
+
+main figure::before {
+    content: "🌭";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 3.5rem;
+    transform: translate(-50%, -60%) rotate(-15deg);
+    opacity: .5;
+}
+
+main figure figcaption {
+    position: relative;
+    padding: var(--space-1) var(--space-3);
+    background: rgba(255, 253, 247, .9);
+    border-radius: var(--radius-pill);
+    color: var(--c-brown-500);
+    font-size: .8rem;
+}
+
+/* Na detailu účinkujícího spíš „fotka“ */
+main > article[aria-labelledby="performer-title"] > figure {
+    aspect-ratio: 4 / 3;
+    max-width: 520px;
+}
+
+
+/* 17. PATIČKA
+   ------------------------------------------------------------------------ */
+body > footer {
+    margin-top: auto;
+    padding: var(--space-7) var(--gutter) var(--space-5);
+    background: var(--c-brown-900);
+    color: rgba(255, 248, 236, .75);
+    border-top: 6px solid var(--c-ketchup);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    font-size: .9rem;
+}
+
+body > footer > * {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+}
+
+body > footer h2 {
+    margin-bottom: var(--space-3);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--c-mustard);
+}
+
+body > footer section h2 {
+    font-size: 1.6rem;
+    letter-spacing: .02em;
+}
+
+body > footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body > footer li {
+    margin-bottom: var(--space-2);
+}
+
+body > footer a {
+    color: var(--c-cream);
+    text-decoration: none;
+}
+
+body > footer a:hover {
+    color: var(--c-mustard);
+    text-decoration: underline;
+}
+
+body > footer > div:last-child {
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(255, 248, 236, .12);
+    font-size: .8rem;
+}
+
+body > footer > div:last-child p {
+    margin: 0 0 var(--space-1);
+}
+
+
+/* 18. VĚTŠÍ OBRAZOVKY
+   ------------------------------------------------------------------------ */
+
+/* Tablet a výš */
+@media (min-width: 720px) {
+    /* Filtry vedle sebe */
+    main form > fieldset:has(select) {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: var(--space-4);
+        align-items: end;
+    }
+
+    main form > fieldset:has(select) > legend {
+        grid-column: 1 / -1;
+        margin-bottom: 0; /* float: left zůstává – legend tak nesedí na rámečku */
+    }
+
+    main form > fieldset:has(select) > p {
+        margin: 0;
+    }
+
+    main form > fieldset:has(select) > fieldset,
+    main form > fieldset:has(select) > p:has(> button) {
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+
+    /* Patička ve sloupcích */
+    body > footer {
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: var(--space-6);
+        padding-inline: max(var(--gutter), calc(50vw - var(--container) / 2 + var(--gutter)));
+    }
+
+    body > footer > * {
+        max-width: none;
+        margin: 0;
+    }
+
+    body > footer > div:last-child {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-4);
+    }
+
+    section:has(> #hero-heading)::after {
+        right: 2rem;
+        bottom: 4rem;
+        width: 26rem;
+        height: 10rem;
+        opacity: .9;
+    }
+
+    #hero-heading,
+    #hero-heading ~ p {
+        position: relative;
+        z-index: 1;
+        max-width: min(60ch, 58%);
+    }
+
+    #hero-heading ~ p:has(> a + a) {
+        max-width: none;
+    }
+
+    #hero-heading ~ p:has(> a + a) a {
+        flex: 0 0 auto;
+    }
+}
+
+/* Desktop: logo + nástroje nahoře, celé menu pod nimi bez posouvání
+   (8 položek + hledání se do jednoho řádku čitelně nevejde) */
+@media (min-width: 1100px) {
+    body > header nav > ul {
+        flex-wrap: wrap;
+        margin: 0 0 0 calc(var(--space-3) * -1);
+        padding: 0 0 var(--space-2);
+        overflow: visible;
+    }
+
+    body > header form[role="search"] {
+        flex: 0 0 15rem;
+    }
+
+    /* mapy na širokém displeji nižší */
+    main figure {
+        aspect-ratio: 16 / 7;
+    }
+
+    /* zvýraznění aktivní stránky nejde bez třídy – hover aspoň podtrhne */
+    body > header nav > ul a:hover {
+        background: transparent;
+        box-shadow: inset 0 -3px 0 var(--c-mustard);
+        border-radius: 0;
+    }
+}
+
+
+/* 19. STAVY Z JAVASCRIPTU (main.js)
+   ------------------------------------------------------------------------
+   JavaScript nepřidává třídy, jen atributy (aria-pressed, data-*, hidden),
+   na které tady navazuje vzhled. */
+
+/* Tlačítko „✓ V Mém programu“ (akce už je uložená) */
+main a[href="muj-program.html"][aria-pressed="true"] {
+    background: var(--c-brown-900) !important;
+    border-color: var(--c-brown-900) !important;
+    color: var(--c-mustard) !important;
+}
+
+/* Řádek „Zobrazeno 12 z 60 akcí“ */
+[data-filter-status] {
+    color: var(--c-brown-500);
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+/* Prázdný výsledek filtru / vyhledávání / Mého programu */
+p[data-empty] {
+    padding: var(--space-6) var(--space-5);
+    background: var(--c-card);
+    border: 2px dashed var(--c-line);
+    border-radius: var(--radius-m);
+    text-align: center;
+    color: var(--c-brown-500);
+}
+
+p[data-empty]::before {
+    content: "🌭";
+    display: block;
+    margin-bottom: var(--space-2);
+    font-size: 2rem;
+}
+
+/* Štítky „Právě probíhá“ / „Za chvíli“ na kartách programu (F6) */
+main mark {
+    display: inline-block;
+    margin-right: var(--space-2);
+    padding: 0 var(--space-2);
+    background: var(--c-ketchup);
+    color: var(--c-white);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+}
+
+main mark[data-state="soon"] {
+    background: var(--c-mustard);
+    color: var(--c-brown-900);
+}
+
+/* Úvod: „Následuje“ = hořčicová tečka bez pulzování */
+section:has(> #now-playing-heading) article[data-state="soon"] > header > p strong::before {
+    background: var(--c-mustard);
+    animation: none;
+}
+
+/* Karta, na kterou vede odkaz z vyhledávání (program.html#p12) */
+article:target {
+    scroll-margin-top: 8rem;
+    border-color: var(--c-mustard) !important;
+    box-shadow: 0 0 0 4px rgba(245, 185, 33, .45), var(--shadow-m) !important;
+}
+
+/* Krátké potvrzení „Akce byla přidána…“ dole na obrazovce */
+[data-toast] {
+    position: fixed;
+    left: 50%;
+    bottom: var(--space-5);
+    z-index: 200;
+    max-width: min(92vw, 480px);
+    margin: 0;
+    padding: var(--space-3) var(--space-5);
+    background: var(--c-brown-900);
+    color: var(--c-cream);
+    border-left: 6px solid var(--c-mustard);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-m);
+    font-size: .9rem;
+    opacity: 0;
+    transform: translate(-50%, 1rem);
+    pointer-events: none;
+    transition: opacity var(--ease), transform var(--ease);
+}
+
+[data-toast][data-visible="true"] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Výsledek kvízu */
+[data-quiz-result] {
+    max-width: 760px;
+    margin: 0 0 var(--space-6);
+    padding: var(--space-5) var(--space-6);
+    background: var(--c-mustard);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-m);
+}
+
+[data-quiz-result] h2 {
+    border: 0 !important;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+[data-quiz-result] p:last-child {
+    margin-bottom: 0;
+}
+
+[data-quiz-result] a {
+    color: var(--c-brown-900);
+    font-weight: 700;
+}
+
+section > article[data-result] {
+    border: 3px solid var(--c-mustard);
+    background: #fff3d1;
+}
+
+
+/* 20. OBRÁZKY (vkládá je main.js do zástupných <figure>)
+   ------------------------------------------------------------------------ */
+main figure:has(> img) {
+    display: block;
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    overflow: visible;
+}
+
+main figure:has(> img)::before {
+    content: none;
+}
+
+main figure > img {
+    width: 100%;
+    height: auto;
+    background: var(--c-card);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-l);
+}
+
+main figure:has(> img) > figcaption {
+    margin-top: var(--space-2);
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    color: var(--c-brown-500);
+    font-size: .85rem;
+}
+
+/* Malé obrázky nahoře v kartách (účinkující, místa) – od okraje k okraji */
+section > article > figure:first-child {
+    width: auto;
+    margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) var(--space-4);
+}
+
+section > article > figure:first-child > img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 0;
+    border-bottom: 1px solid var(--c-line);
+    border-radius: var(--radius-m) var(--radius-m) 0 0;
+}
+
+/* Hero: ilustrace místo kresleného hot dogu z CSS */
+section:has(> #hero-heading):has(figure > img)::after {
+    content: none;
+}
+
+section:has(> #hero-heading) figure:has(> img) {
+    display: block;
+    max-width: 520px;
+    margin: var(--space-6) 0 0;
+}
+
+section:has(> #hero-heading) figure > img {
+    border: 0;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+
+/* popisek hero obrázku jen pro čtečky (obrázek má alt) */
+section:has(> #hero-heading) figure > figcaption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (min-width: 1200px) {
+    /* Text vlevo (širší sloupec, aby se 3 tlačítka vešla vedle sebe), obrázek vpravo */
+    section:has(> #hero-heading):has(figure > img) {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        column-gap: var(--space-8);    /* mezera mezi textem a obrázkem */
+        align-items: start;
+        align-content: center;
+    }
+
+    section:has(> #hero-heading):has(figure > img) > :not(figure) {
+        grid-column: 1;
+        max-width: none;
+    }
+
+    section:has(> #hero-heading):has(figure > img) > #hero-heading {
+        font-size: clamp(2.6rem, 4.4vw, 4.25rem);
+    }
+
+    section:has(> #hero-heading):has(figure > img) > #hero-heading + p {
+        justify-self: start;
+    }
+
+    section:has(> #hero-heading):has(figure > img) > p:has(> a + a) {
+        flex-wrap: nowrap;
+    }
+
+    section:has(> #hero-heading):has(figure > img) > p:has(> a + a) a {
+        padding-inline: var(--space-4);
+    }
+
+    section:has(> #hero-heading) figure:has(> img) {
+        grid-column: 2;
+        grid-row: 1 / span 4;
+        align-self: center;
+        justify-self: end;
+        width: 100%;
+        max-width: 420px;              /* velikost obrázku */
+        margin: 0;
+    }
+}
+
+
+/* 21. BAREVNÉ ODLIŠENÍ TYPŮ AKCÍ
+   ------------------------------------------------------------------------
+   main.js přidá každé kartě akce data-type="koncert" | "soutěž" | …
+   Barvy mají s bílým textem kontrast min. 4,5 : 1 (WCAG AA). */
+:root {
+    --t-koncert:    #c8341f;  /* kečup */
+    --t-soutez:     #a8530a;  /* pečená hořčice */
+    --t-debata:     #2d5d7b;  /* tribunálová modrá */
+    --t-workshop:   #3f6e2f;  /* okurka */
+    --t-ochutnavka: #85417f;  /* červená cibule */
+}
+
+[data-type="koncert"]    { --type-color: var(--t-koncert);    --type-label: "🎸 Koncert"; }
+[data-type="soutěž"]     { --type-color: var(--t-soutez);     --type-label: "🏆 Soutěž"; }
+[data-type="debata"]     { --type-color: var(--t-debata);     --type-label: "⚖️ Debata"; }
+[data-type="workshop"]   { --type-color: var(--t-workshop);   --type-label: "👨‍🍳 Workshop"; }
+[data-type="ochutnávka"] { --type-color: var(--t-ochutnavka); --type-label: "🌭 Ochutnávka"; }
+
+/* Karta: barevný horní pruh + jemně tónované pozadí */
+section > article[data-type] {
+    border-top: 6px solid var(--type-color);
+    background: color-mix(in srgb, var(--type-color) 5%, var(--c-card));
+}
+
+section > article[data-type]:hover {
+    border-color: var(--type-color);
+}
+
+/* Štítek typu v záhlaví karty */
+section > article[data-type] > header::before {
+    content: var(--type-label);
+    display: inline-block;
+    margin-bottom: var(--space-2);
+    padding: 2px var(--space-3);
+    background: var(--type-color);
+    color: var(--c-white);
+    border-radius: var(--radius-pill);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+/* Detail akce: pilulka nahoře v barvě typu */
+main > article[data-type] > header > p {
+    background: var(--type-color);
+}
+
+main > article[data-type] > header > p strong {
+    color: var(--c-white);
+}
+
+/* Filtr programu: zaškrtávátka typů jako barevná legenda */
+label:has(> input[name="type"][value="koncert"])    { --type-color: var(--t-koncert); }
+label:has(> input[name="type"][value="soutěž"])     { --type-color: var(--t-soutez); }
+label:has(> input[name="type"][value="debata"])     { --type-color: var(--t-debata); }
+label:has(> input[name="type"][value="workshop"])   { --type-color: var(--t-workshop); }
+label:has(> input[name="type"][value="ochutnávka"]) { --type-color: var(--t-ochutnavka); }
+
+label:has(> input[name="type"]) {
+    border-color: var(--type-color);
+    border-left-width: 8px;
+}
+
+label:has(> input[name="type"]) > input {
+    accent-color: var(--type-color);
+}
+
+label:has(> input[name="type"]:checked) {
+    background: var(--type-color);
+    border-color: var(--type-color);
+    color: var(--c-white);
+}
+
+
+/* Diety u stánků: barevné štítky (vkládá main.js) + barevná legenda ve filtru.
+   Stejný princip jako typy akcí. Kontrast bílého textu min. 5,9 : 1. */
+:root {
+    --d-vegan:       #2e6b30;  /* 🌱 zelená */
+    --d-vegetarian:  #8a5a00;  /* 🧀 sýrová */
+    --d-gluten-free: #1f5f8b;  /* 🌾 modrá */
+}
+
+[data-diet="vegan"]       { --diet-color: var(--d-vegan);       --diet-icon: "🌱"; }
+[data-diet="vegetarian"]  { --diet-color: var(--d-vegetarian);  --diet-icon: "🧀"; }
+[data-diet="gluten-free"] { --diet-color: var(--d-gluten-free); --diet-icon: "🌾"; }
+
+ul[data-diets] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    list-style: none;
+}
+
+ul[data-diets] > li {
+    margin: 0;
+    padding: 2px var(--space-3);
+    background: var(--diet-color);
+    color: var(--c-white);
+    border-radius: var(--radius-pill);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+ul[data-diets] > li::before {
+    content: var(--diet-icon) " ";
+}
+
+/* Filtr stánků: zaškrtávátka diet jako barevná legenda */
+label:has(> input[name="vegan"])      { --diet-color: var(--d-vegan); }
+label:has(> input[name="vegetarian"]) { --diet-color: var(--d-vegetarian); }
+label:has(> input[name="glutenFree"]) { --diet-color: var(--d-gluten-free); }
+
+label:has(> input:is([name="vegan"], [name="vegetarian"], [name="glutenFree"])) {
+    border-color: var(--diet-color);
+    border-left-width: 8px;
+}
+
+label:has(> input:is([name="vegan"], [name="vegetarian"], [name="glutenFree"])) > input {
+    accent-color: var(--diet-color);
+}
+
+label:has(> input:is([name="vegan"], [name="vegetarian"], [name="glutenFree"]):checked) {
+    background: var(--diet-color);
+    border-color: var(--diet-color);
+    color: var(--c-white);
+}
+
+
+/* 22. OMEZENÍ POHYBU A TISK
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    body > header,
+    body > footer,
+    nav[aria-label="Drobečková navigace"],
+    form,
+    figure {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+    }
+
+    section > article {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+}
